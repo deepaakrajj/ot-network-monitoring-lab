@@ -1,0 +1,40 @@
+Live AI test, 2026-12-22 13:07:19 MST
+Live scoring: 4 device models, window 60s
+Responder: 2026-12-22 20:07:21	block	STARTED	-	block time 300s	0	-	-
+
+[1] Before
+OPEN     it-workstation -> 10.10.35.10:8080
+
+[2] Test traffic started 13:07:31
+
+[3] During, 13:10:31
+BLOCKED  it-workstation -> 10.10.35.10:8080 (timed out)
+level=50% pump=600rpm setpoint=50%
+		elements = { 10.10.40.10 timeout 5m expires 2m45s648ms }
+
+[4] AI alerts
+20:08:20 window 20:07:00 10.10.20.20 ANOMALY score=-0.6578684106862803 {'connections': 33, 'bytes_sent': 12648.0, 'bytes_received': 450.0, 'destinations': 2, 'ports': 2}
+20:08:20 window 20:07:00 10.10.40.10 ANOMALY score=-0.6823223548904263 {'connections': 10, 'bytes_sent': 13008.0, 'bytes_received': 1380.0, 'destinations': 2, 'ports': 2}
+20:09:20 window 20:08:00 10.10.20.20 ANOMALY score=-0.6823223548904263 {'connections': 36, 'bytes_sent': 24936.0, 'bytes_received': 450.0, 'destinations': 2, 'ports': 2}
+20:09:20 window 20:08:00 10.10.40.10 ANOMALY score=-0.7178883371119343 {'connections': 11, 'bytes_sent': 24816.0, 'bytes_received': 460.0, 'destinations': 2, 'ports': 2}
+20:10:20 window 20:09:00 10.10.20.20 ANOMALY score=-0.6823223548904263 {'connections': 36, 'bytes_sent': 24936.0, 'bytes_received': 450.0, 'destinations': 2, 'ports': 2}
+20:10:20 window 20:09:00 10.10.40.10 ANOMALY score=-0.7178883371119343 {'connections': 11, 'bytes_sent': 24576.0, 'bytes_received': 0.0, 'destinations': 2, 'ports': 2}
+20:11:20 window 20:10:00 10.10.20.20 ANOMALY score=-0.6823223548904263 {'connections': 36, 'bytes_sent': 24936.0, 'bytes_received': 450.0, 'destinations': 2, 'ports': 2}
+20:11:20 window 20:10:00 10.10.40.10 ANOMALY score=-0.7178883371119343 {'connections': 12, 'bytes_sent': 24576.0, 'bytes_received': 0.0, 'destinations': 2, 'ports': 2}
+
+[5] Responder actions on AI alerts
+2026-12-22 20:09:20	block	SKIPPED_ALLOWLIST	10.10.20.20	AI::Anomaly	0	1797970160.042608	0.004
+2026-12-22 20:09:20	block	BLOCKED	10.10.40.10	AI::Anomaly	300	1797970160.045076	0.009
+2026-12-22 20:10:20	block	SKIPPED_ALLOWLIST	10.10.20.20	AI::Anomaly	0	1797970220.051537	0.004
+2026-12-22 20:10:20	block	BLOCKED	10.10.40.10	AI::Anomaly	300	1797970220.053781	0.010
+2026-12-22 20:11:20	block	SKIPPED_ALLOWLIST	10.10.20.20	AI::Anomaly	0	1797970280.038861	0.003
+2026-12-22 20:11:20	block	BLOCKED	10.10.40.10	AI::Anomaly	300	1797970280.042049	0.006
+
+[6] Timing
+10.10.20.20  first AI alert 49 s after start, responder SKIPPED_ALLOWLIST 0.008 s later
+10.10.40.10  first AI alert 49 s after start, responder BLOCKED 0.014 s later
+
+[7] Clean up
+2026-12-22 20:11:44	manual	UNBLOCKED	10.10.40.10	end of AI live test	0	-	-
+OPEN     it-workstation -> 10.10.35.10:8080
+RESULT: healthy

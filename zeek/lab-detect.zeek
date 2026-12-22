@@ -14,6 +14,7 @@ export {
         10.10.20.10,   # PLC
         10.10.20.20,   # HMI
         10.10.20.21,   # HMI for Site B
+        10.10.20.22,   # second HMI, planned for the AI test
         10.10.20.21,   # HMI for Site B
         10.10.35.10,   # DMZ historian
         10.10.40.10,   # IT workstation

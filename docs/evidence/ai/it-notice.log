@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	notice
+#open	2026-12-22-09-49-10
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	fuid	file_mime_type	file_desc	proto	note	msg	sub	src	dst	p	n	peer_descr	actions	email_dest	suppress_for	remote_location.country_code	remote_location.region	remote_location.city	remote_location.latitude	remote_location.longitude
+#types	time	string	addr	port	addr	port	string	string	string	enum	enum	string	string	addr	addr	port	count	string	set[enum]	set[string]	interval	string	string	string	double	double
+1797932950.303662	CRqmKm3Q7IVNE6EvKc	10.10.40.66	49506	10.10.20.10	53	-	-	-	tcp	Lab::Port_Scan	10.10.40.66 tried 15 address and port pairs in 1 minute	-	10.10.40.66	10.10.20.10	53	-	-	Notice::ACTION_LOG	(empty)	600.000000	-	-	-	-	-
+#close	2026-12-22-10-58-25

@@ -63,3 +63,13 @@ Real problems from building this lab, written in ticket format.
 - **Check:** HMI-B traffic continued with no new unknown device alert. Health check passed.
 - **Time to resolve:** About 5 minutes, from the alert (02:29:36) to the restart (02:34:51).
 - **Prevention:** Change order is now: update the device list, restart Zeek, then start the device.
+
+## Ticket 7: AI model missed every test transfer
+- **Date:** 2026-12-22
+- **Priority:** High. A detector that flags nothing gives false confidence.
+- **Impact:** The Isolation Forest labelled all exfil windows as normal.
+- **Symptom:** With `JITTER=0`, 0 of 8 exfil windows flagged. Every HMI window had the same score.
+- **Cause:** The HMI's normal minutes were identical, so the trees had nothing to split on and every input scored the same.
+- **Fix:** Train on the real windows plus 5 copies with small random noise.
+- **Check:** Same data with the fix: 8 of 8 exfil windows flagged, 0 false alarms.
+- **Time to resolve:** Not recorded. Found while testing the detector before the 45-minute recording.

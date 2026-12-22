@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	notice
+#open	2026-12-22-09-48-49
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	fuid	file_mime_type	file_desc	proto	note	msg	sub	src	dst	p	n	peer_descr	actions	email_dest	suppress_for	remote_location.country_code	remote_location.region	remote_location.city	remote_location.latitude	remote_location.longitude
+#types	time	string	addr	port	addr	port	string	string	string	enum	enum	string	string	addr	addr	port	count	string	set[enum]	set[string]	interval	string	string	string	double	double
+1797932929.485846	Cew7cF14Y4aDu1kbKh	10.10.20.20	56292	10.10.20.10	502	-	-	-	tcp	Lab::Unauthorized_Modbus_Write	Modbus write, function 6, from 10.10.20.20 to 10.10.20.10	-	10.10.20.20	10.10.20.10	502	-	-	Notice::ACTION_LOG	(empty)	600.000000	-	-	-	-	-
+#close	2026-12-22-10-58-25

@@ -157,6 +157,7 @@ services:
       - ./responder:/responder:ro
       - ./logs/it:/logs/it:ro
       - ./logs/ot:/logs/ot:ro
+      - ./logs/ai:/logs/ai:ro
       - ./logs/response:/logs/response
     command: ["bash", "/responder/responder.sh"]
     depends_on:

@@ -1,0 +1,286 @@
+{
+  "window_seconds": 60,
+  "baseline_windows": 56,
+  "devices_with_models": [
+    "10.10.20.20",
+    "10.10.20.21",
+    "10.10.35.10",
+    "10.10.40.10"
+  ],
+  "static": {
+    "labels": {
+      "after 10.10.20.20": {
+        "normal": 1
+      },
+      "after 10.10.20.21": {
+        "normal": 1
+      },
+      "after 10.10.20.22": {
+        "NEW": 1
+      },
+      "after 10.10.35.10": {
+        "normal": 1
+      },
+      "after 10.10.40.10": {
+        "normal": 1
+      },
+      "exfil-1 10.10.20.20": {
+        "normal": 4
+      },
+      "exfil-1 10.10.20.21": {
+        "normal": 4
+      },
+      "exfil-1 10.10.35.10": {
+        "normal": 4
+      },
+      "exfil-1 10.10.40.10": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.20": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.21": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.22": {
+        "NEW": 4
+      },
+      "exfil-2 10.10.35.10": {
+        "normal": 4
+      },
+      "exfil-2 10.10.40.10": {
+        "normal": 4
+      },
+      "gap 10.10.20.20": {
+        "normal": 2
+      },
+      "gap 10.10.20.21": {
+        "normal": 2
+      },
+      "gap 10.10.35.10": {
+        "normal": 2
+      },
+      "gap 10.10.40.10": {
+        "normal": 2
+      },
+      "new-device 10.10.20.20": {
+        "normal": 9
+      },
+      "new-device 10.10.20.21": {
+        "normal": 9
+      },
+      "new-device 10.10.20.22": {
+        "NEW": 9
+      },
+      "new-device 10.10.35.10": {
+        "normal": 9
+      },
+      "new-device 10.10.40.10": {
+        "normal": 9
+      },
+      "normal 10.10.20.20": {
+        "normal": 4
+      },
+      "normal 10.10.20.21": {
+        "normal": 4
+      },
+      "normal 10.10.35.10": {
+        "normal": 4
+      },
+      "normal 10.10.40.10": {
+        "normal": 4
+      }
+    },
+    "first_alert_seconds_after_start": {}
+  },
+  "rolling_naive": {
+    "labels": {
+      "after 10.10.20.20": {
+        "normal": 1
+      },
+      "after 10.10.20.21": {
+        "normal": 1
+      },
+      "after 10.10.20.22": {
+        "normal": 1
+      },
+      "after 10.10.35.10": {
+        "normal": 1
+      },
+      "after 10.10.40.10": {
+        "normal": 1
+      },
+      "exfil-1 10.10.20.20": {
+        "normal": 4
+      },
+      "exfil-1 10.10.20.21": {
+        "normal": 4
+      },
+      "exfil-1 10.10.35.10": {
+        "normal": 4
+      },
+      "exfil-1 10.10.40.10": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.20": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.21": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.22": {
+        "NEW": 1,
+        "normal": 3
+      },
+      "exfil-2 10.10.35.10": {
+        "normal": 4
+      },
+      "exfil-2 10.10.40.10": {
+        "normal": 4
+      },
+      "gap 10.10.20.20": {
+        "normal": 2
+      },
+      "gap 10.10.20.21": {
+        "normal": 2
+      },
+      "gap 10.10.35.10": {
+        "normal": 2
+      },
+      "gap 10.10.40.10": {
+        "normal": 2
+      },
+      "new-device 10.10.20.20": {
+        "normal": 9
+      },
+      "new-device 10.10.20.21": {
+        "normal": 9
+      },
+      "new-device 10.10.20.22": {
+        "NEW": 9
+      },
+      "new-device 10.10.35.10": {
+        "normal": 9
+      },
+      "new-device 10.10.40.10": {
+        "normal": 9
+      },
+      "normal 10.10.20.20": {
+        "normal": 4
+      },
+      "normal 10.10.20.21": {
+        "normal": 4
+      },
+      "normal 10.10.35.10": {
+        "normal": 4
+      },
+      "normal 10.10.40.10": {
+        "normal": 4
+      }
+    },
+    "first_alert_seconds_after_start": {}
+  },
+  "rolling_excluding": {
+    "labels": {
+      "after 10.10.20.20": {
+        "normal": 1
+      },
+      "after 10.10.20.21": {
+        "normal": 1
+      },
+      "after 10.10.20.22": {
+        "normal": 1
+      },
+      "after 10.10.35.10": {
+        "normal": 1
+      },
+      "after 10.10.40.10": {
+        "normal": 1
+      },
+      "exfil-1 10.10.20.20": {
+        "normal": 4
+      },
+      "exfil-1 10.10.20.21": {
+        "normal": 4
+      },
+      "exfil-1 10.10.35.10": {
+        "normal": 4
+      },
+      "exfil-1 10.10.40.10": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.20": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.21": {
+        "normal": 4
+      },
+      "exfil-2 10.10.20.22": {
+        "NEW": 1,
+        "normal": 3
+      },
+      "exfil-2 10.10.35.10": {
+        "normal": 4
+      },
+      "exfil-2 10.10.40.10": {
+        "normal": 4
+      },
+      "gap 10.10.20.20": {
+        "normal": 2
+      },
+      "gap 10.10.20.21": {
+        "normal": 2
+      },
+      "gap 10.10.35.10": {
+        "normal": 2
+      },
+      "gap 10.10.40.10": {
+        "normal": 2
+      },
+      "new-device 10.10.20.20": {
+        "normal": 9
+      },
+      "new-device 10.10.20.21": {
+        "normal": 9
+      },
+      "new-device 10.10.20.22": {
+        "NEW": 9
+      },
+      "new-device 10.10.35.10": {
+        "normal": 9
+      },
+      "new-device 10.10.40.10": {
+        "normal": 9
+      },
+      "normal 10.10.20.20": {
+        "normal": 4
+      },
+      "normal 10.10.20.21": {
+        "normal": 4
+      },
+      "normal 10.10.35.10": {
+        "normal": 4
+      },
+      "normal 10.10.40.10": {
+        "normal": 4
+      }
+    },
+    "first_alert_seconds_after_start": {}
+  },
+  "new_device": {
+    "device": "10.10.20.22",
+    "windows_seen": 14,
+    "windows_flagged_new": 10,
+    "windows_flagged_anomaly": 0,
+    "minutes_until_normal": 11.0
+  },
+  "rule_alerts": {
+    "baseline": [],
+    "normal": [],
+    "exfil-1": [],
+    "gap": [],
+    "new-device": [],
+    "exfil-2": [],
+    "after": []
+  }
+}

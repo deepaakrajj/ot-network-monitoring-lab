@@ -1,0 +1,51 @@
+Window 60s, jitter 0.0, baseline windows 56
+Device models: 10.10.20.20, 10.10.20.21, 10.10.35.10, 10.10.40.10
+
+[static] labels for 10.10.20.20 and the new device
+  after 10.10.20.20            {'normal': 1}
+  after 10.10.20.22            {'NEW': 1}
+  exfil-1 10.10.20.20          {'normal': 4}
+  exfil-2 10.10.20.20          {'normal': 4}
+  exfil-2 10.10.20.22          {'NEW': 4}
+  gap 10.10.20.20              {'normal': 2}
+  new-device 10.10.20.20       {'normal': 9}
+  new-device 10.10.20.22       {'NEW': 9}
+  normal 10.10.20.20           {'normal': 4}
+  first alert, seconds after start: none
+
+[rolling_naive] labels for 10.10.20.20 and the new device
+  after 10.10.20.20            {'normal': 1}
+  after 10.10.20.22            {'normal': 1}
+  exfil-1 10.10.20.20          {'normal': 4}
+  exfil-2 10.10.20.20          {'normal': 4}
+  exfil-2 10.10.20.22          {'NEW': 1, 'normal': 3}
+  gap 10.10.20.20              {'normal': 2}
+  new-device 10.10.20.20       {'normal': 9}
+  new-device 10.10.20.22       {'NEW': 9}
+  normal 10.10.20.20           {'normal': 4}
+  first alert, seconds after start: none
+
+[rolling_excluding] labels for 10.10.20.20 and the new device
+  after 10.10.20.20            {'normal': 1}
+  after 10.10.20.22            {'normal': 1}
+  exfil-1 10.10.20.20          {'normal': 4}
+  exfil-2 10.10.20.20          {'normal': 4}
+  exfil-2 10.10.20.22          {'NEW': 1, 'normal': 3}
+  gap 10.10.20.20              {'normal': 2}
+  new-device 10.10.20.20       {'normal': 9}
+  new-device 10.10.20.22       {'NEW': 9}
+  normal 10.10.20.20           {'normal': 4}
+  first alert, seconds after start: none
+
+[static] anomalies on other devices: none
+
+New device: {'device': '10.10.20.22', 'windows_seen': 14, 'windows_flagged_new': 10, 'windows_flagged_anomaly': 0, 'minutes_until_normal': 11.0}
+
+Zeek rule alerts per period:
+  baseline     none
+  normal       none
+  exfil-1      none
+  gap          none
+  new-device   none
+  exfil-2      none
+  after        none

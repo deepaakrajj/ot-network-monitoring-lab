@@ -7,7 +7,7 @@ MODE="${RESPONSE_MODE:-alert}"
 BLOCK_SECONDS="${BLOCK_SECONDS:-600}"
 ALLOWLIST_FILE="${ALLOWLIST_FILE:-/responder/allowlist.txt}"
 LOG="${ACTION_LOG:-/logs/response/actions.log}"
-NOTICES=(${NOTICE_FILES:-/logs/it/notice.log /logs/ot/notice.log})
+NOTICES=(${NOTICE_FILES:-/logs/it/notice.log /logs/ot/notice.log /logs/ai/notice.log})
 
 mkdir -p "$(dirname "$LOG")"
 [ -s "$LOG" ] || printf 'time\tmode\taction\tip\treason\tduration_s\tdetected_at\tdelay_s\n' > "$LOG"
@@ -26,7 +26,7 @@ allowlisted() {  # ip
 
 handle() {  # detection time, notice type, source ip
   local ts="$1" note="$2" src="$3"
-  [[ "$note" == Lab::* ]] || return 0
+  [[ "$note" == Lab::* || "$note" == AI::* ]] || return 0
   [[ "$src" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 0
 
   if allowlisted "$src"; then

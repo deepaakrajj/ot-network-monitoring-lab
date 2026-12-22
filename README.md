@@ -38,7 +38,7 @@ flowchart LR
 | Firewall | Routes between zones, default deny |
 | Zeek (2) | Passive sensors on the IT and OT bridges, similar to a SPAN port |
 
-**Tools:** Docker Compose, Zeek 8.0, nftables, WireGuard, tcpdump, Python, pymodbus 3.8.6, AWS CloudFormation, VPC Flow Logs
+**Tools:** Docker Compose, Zeek 8.0, nftables, WireGuard, tcpdump, Python, pymodbus 3.8.6, AWS CloudFormation, VPC Flow Logs, scikit-learn
 
 ## Setup
 
@@ -107,6 +107,10 @@ A header checker scores SPF, DKIM, DMARC, and From vs Reply-To, then recommends 
 
 A CloudFormation stack built a VPC with public and private subnets, security groups, and Flow Logs, with no NAT Gateway and no public IPs. A detection script on the Flow Logs raised an alert for 2 rejected Modbus (port 502) connections. The stack ran about 8 minutes on Free plan credits and was deleted. Details: [aws.md](docs/aws.md)
 
+### AI detection
+
+A per-device Isolation Forest on 1-minute Zeek windows caught a slow data transfer from the HMI that no Zeek rule covered: 8 of 8 test windows, 0 false alarms, first alert 49-68 s after start. Naive retraining was poisoned and missed the second transfer; excluding flagged windows kept it detected. In a live test the responder blocked the IT workstation 0.014 s after the AI alert and skipped the allowlisted HMI. Details: [ai.md](docs/ai.md)
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |
@@ -116,6 +120,7 @@ A CloudFormation stack built a VPC with public and private subnets, security gro
 | `pull access denied for ot-lab-firewall` | Local image was not built yet | Run `docker compose up -d --build` first |
 | Interface order changed after a rebuild | Docker does not keep eth0, eth1, eth2 in a fixed order | Firewall rules match IP addresses |
 | Zeek reported 90.6% capture loss, kernel reported 0 drops | Packets larger than Zeek capture size | Set `Pcap::snaplen=65535` |
+| Isolation Forest missed every test transfer | Identical normal windows gave the model nothing to split on | Train with small random noise on extra copies |
 | Planned new device raised an unknown device alert | Zeek reads its device list only at startup | Update list, restart Zeek, then add device |
 
 Details: [problems.md](docs/problems.md)
