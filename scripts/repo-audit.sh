@@ -18,7 +18,7 @@ done
 echo; echo "== 2. Files linked or named in Markdown"
 grep -rhoE '(docs/(screenshots|evidence)/[A-Za-z0-9_./-]+|\]\([^)#: ]+\))' --include='*.md' . |
   sed -E 's/^\]\(//; s/\)$//' | sort -u | while read -r ref; do
-    for base in . docs; do [ -e "$base/$ref" ] && continue 2; done
+    for base in . docs docs/customer; do [ -e "$base/$ref" ] && continue 2; done
     echo "PROBLEM  broken reference: $ref"
   done | tee /tmp/audit-refs.txt
 PROBLEMS=$((PROBLEMS + $(grep -c PROBLEM /tmp/audit-refs.txt)))

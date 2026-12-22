@@ -1,0 +1,29 @@
+Health check: 2026-12-22 13:31:51 MST
+PASS  container running: firewall
+PASS  container running: plc
+PASS  container running: hmi
+PASS  container running: historian
+PASS  container running: it-workstation
+PASS  container running: zeek-it
+PASS  container running: zeek-ot
+PASS  container running: siteb-router
+PASS  container running: siteb-plc
+PASS  container running: hmi-siteb
+PASS  container running: responder
+PASS  no published ports
+PASS  firewall default policy is DROP
+PASS  IT workstation reaches historian :8080
+PASS  historian reaches PLC :502
+PASS  HMI reaches PLC :502
+PASS  IT workstation cannot reach PLC :502
+PASS  historian cannot reach the internet
+PASS  WireGuard handshake in the last 3 minutes
+PASS  HMI-B reaches Site B PLC :502 through the tunnel
+PASS  Site B PLC cannot reach main site PLC
+PASS  workstation receives current plant data
+PASS  Zeek it log updated in the last minute
+PASS  Zeek ot log updated in the last minute
+PASS  disk under 90% full (now 3%)
+PASS  Zeek it capture loss under 5% (last report 0.0)
+PASS  Zeek ot capture loss under 5% (last report 0.0)
+RESULT: healthy

@@ -127,6 +127,7 @@ Details: [problems.md](docs/problems.md)
 
 ## Operations
 
+- [Customer folder](docs/customer/README.md): health report, deployment plan, tickets, checklist
 - [Deployment guide](docs/deployment-guide.md)
 - [Health checklist](docs/health-checklist.md), automated by `scripts/healthcheck.sh`
 - [Support tickets](docs/support-tickets.md) from real problems in this build

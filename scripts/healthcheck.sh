@@ -53,5 +53,14 @@ for zone in it ot; do
   report $? "Zeek $zone log updated in the last minute"
 done
 
+USED=$(df -P logs | awk 'NR == 2 { gsub("%", "", $5); print $5 }')
+[ -n "$USED" ] && [ "$USED" -lt 90 ]
+report $? "disk under 90% full (now ${USED:-?}%)"
+for zone in it ot; do
+  LOSS=$(docker exec "zeek-$zone" sh -c "zeek-cut percent_lost < capture_loss.log 2>/dev/null | tail -n 1")
+  [ -n "$LOSS" ] && awk -v l="$LOSS" 'BEGIN { exit !(l < 5) }'
+  report $? "Zeek $zone capture loss under 5% (last report ${LOSS:-none})"
+done
+
 if [ "$FAILED" -eq 0 ]; then echo "RESULT: healthy"; else echo "RESULT: needs attention"; fi
 exit "$FAILED"
