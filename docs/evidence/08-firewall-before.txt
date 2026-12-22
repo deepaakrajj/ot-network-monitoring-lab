@@ -1,0 +1,5 @@
+Tested: 2026-12-21 22:45:02 MST
+OPEN     IT workstation -> PLC :502
+OPEN     IT workstation -> DMZ historian :8080
+OPEN     DMZ historian -> PLC :502
+OPEN     HMI -> PLC :502 (same OT network)
