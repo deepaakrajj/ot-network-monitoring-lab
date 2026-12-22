@@ -38,7 +38,7 @@ flowchart LR
 | Firewall | Routes between zones, default deny |
 | Zeek (2) | Passive sensors on the IT and OT bridges, similar to a SPAN port |
 
-**Tools:** Docker Compose, Zeek 8.0, nftables, WireGuard, tcpdump, Python, pymodbus 3.8.6
+**Tools:** Docker Compose, Zeek 8.0, nftables, WireGuard, tcpdump, Python, pymodbus 3.8.6, AWS CloudFormation, VPC Flow Logs
 
 ## Setup
 
@@ -102,6 +102,10 @@ Alert-only by default. In block mode, the responder blocked a scanning host 0.44
 ### Email header checks
 
 A header checker scores SPF, DKIM, DMARC, and From vs Reply-To, then recommends deliver, hold, or quarantine. On 4 sample headers it quarantined a spoofed "PLC firmware update", held a vendor bank-details change, and did not flag a forwarded newsletter that failed SPF but passed DMARC. Details: [email.md](docs/email.md)
+
+### AWS VPC and Flow Logs
+
+A CloudFormation stack built a VPC with public and private subnets, security groups, and Flow Logs, with no NAT Gateway and no public IPs. A detection script on the Flow Logs raised an alert for 2 rejected Modbus (port 502) connections. The stack ran about 8 minutes on Free plan credits and was deleted. Details: [aws.md](docs/aws.md)
 
 ## Troubleshooting
 

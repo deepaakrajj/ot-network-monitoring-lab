@@ -1,0 +1,9 @@
+Flow Logs summary, 2026-12-22 10:36:01 UTC
+count  source -> destination:port  action
+      1 10.20.1.10 -> 10.20.2.10:502  ACCEPT
+      2 10.20.1.10 -> 10.20.2.10:502  REJECT
+      3 10.20.1.10 -> 10.20.2.10:8080  ACCEPT
+
+DETECTION: rejected connections to Modbus port 502
+ALERT
+      2 10.20.1.10 -> 10.20.2.10:502
