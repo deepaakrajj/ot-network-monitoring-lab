@@ -7,7 +7,7 @@
 
 ## In short
 
-Your office network can no longer reach the plant controllers directly. Office staff still see live plant data through one approved server. Two monitoring sensors watch traffic around the clock, and they caught every test we ran. One sensor problem and one false alarm were found and fixed during setup.
+The office network is now separated from the plant controllers, so a compromised office computer cannot reach them directly. Office staff still see live plant data, but only through one approved data server that sits between the two networks. While the lab runs, two monitoring sensors record all traffic on both sides, and they raised an alert for every test we ran. During setup we also found and fixed three problems: a sensor that was missing most heavy traffic, a false alarm from planned maintenance, and a learning-based monitor that at first flagged nothing.
 
 ## What is protected
 
