@@ -1,0 +1,36 @@
+File:     1-normal-report.eml
+Subject:  Daily tank level report
+From:     plant-ops.example   Reply-To: -
+Auth:     spf=pass dkim=pass dmarc=pass
+Verdict:  CLEAN (score 0)
+Action:   DELIVER
+  - All checks passed and addresses match
+
+File:     2-vendor-reply-to.eml
+Subject:  Updated bank details for invoice 4471
+From:     pump-vendor.example   Reply-To: payments-desk.example
+Auth:     spf=pass dkim=pass dmarc=pass
+Verdict:  SUSPICIOUS (score 2)
+Action:   HOLD FOR REVIEW
+  - Reply-To domain payments-desk.example differs from From domain pump-vendor.example
+
+File:     3-spoofed-plc-update.eml
+Subject:  Urgent: install PLC firmware update today
+From:     plant-ops.example   Reply-To: cheap-mailer.example
+Auth:     spf=fail dkim=none dmarc=fail
+Verdict:  MALICIOUS-LIKELY (score 8)
+Action:   QUARANTINE
+  - DMARC fail: sender domain not proven
+  - SPF fail: sending server not approved
+  - DKIM none: no valid signature
+  - Reply-To domain cheap-mailer.example differs from From domain plant-ops.example
+  - Authentication-Results header from an untrusted server was ignored
+
+File:     4-forwarded-list.eml
+Subject:  Monthly safety bulletin
+From:     safety-news.example   Reply-To: -
+Auth:     spf=fail dkim=pass dmarc=pass
+Verdict:  CLEAN (score 0)
+Action:   DELIVER
+  - Info: SPF fail but DMARC passed through DKIM, usual for forwarded mail
+

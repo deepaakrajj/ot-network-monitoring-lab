@@ -1,0 +1,7 @@
+Return-Path: <list-bounces@ot-forum.example>
+Authentication-Results: mx.plant-ops.example; spf=fail smtp.mailfrom=ot-forum.example; dkim=pass header.d=safety-news.example; dmarc=pass header.from=safety-news.example
+From: Safety News <newsletter@safety-news.example>
+To: Operator <operator@plant-ops.example>
+Subject: Monthly safety bulletin
+Date: Mon, 21 Dec 2026 13:00:00 -0700
+Message-ID: <bulletin-12@safety-news.example>

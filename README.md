@@ -99,6 +99,10 @@ A second site connects through a WireGuard tunnel. The WAN link showed only encr
 
 Alert-only by default. In block mode, the responder blocked a scanning host 0.448 s after the Zeek alert (2.51 s after the scan started), with automatic expiry. Normal Modbus polling kept working, the allowlisted HMI was never blocked, and manual unblock is logged. Details: [response.md](docs/response.md)
 
+### Email header checks
+
+A header checker scores SPF, DKIM, DMARC, and From vs Reply-To, then recommends deliver, hold, or quarantine. On 4 sample headers it quarantined a spoofed "PLC firmware update", held a vendor bank-details change, and did not flag a forwarded newsletter that failed SPF but passed DMARC. Details: [email.md](docs/email.md)
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |

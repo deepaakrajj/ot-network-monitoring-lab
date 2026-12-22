@@ -1,0 +1,8 @@
+Return-Path: <billing@pump-vendor.example>
+Authentication-Results: mx.plant-ops.example; spf=pass smtp.mailfrom=pump-vendor.example; dkim=pass header.d=pump-vendor.example; dmarc=pass header.from=pump-vendor.example
+From: Pump Vendor Billing <billing@pump-vendor.example>
+Reply-To: <accounts@payments-desk.example>
+To: Operator <operator@plant-ops.example>
+Subject: Updated bank details for invoice 4471
+Date: Mon, 21 Dec 2026 09:12:00 -0700
+Message-ID: <inv-4471@pump-vendor.example>

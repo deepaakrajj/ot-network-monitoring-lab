@@ -1,0 +1,7 @@
+Return-Path: <reports@plant-ops.example>
+Authentication-Results: mx.plant-ops.example; spf=pass smtp.mailfrom=plant-ops.example; dkim=pass header.d=plant-ops.example; dmarc=pass header.from=plant-ops.example
+From: Shift Reports <reports@plant-ops.example>
+To: Operator <operator@plant-ops.example>
+Subject: Daily tank level report
+Date: Mon, 21 Dec 2026 06:00:00 -0700
+Message-ID: <report-1001@plant-ops.example>

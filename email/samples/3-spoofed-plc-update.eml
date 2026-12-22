@@ -1,0 +1,9 @@
+Return-Path: <noreply@cheap-mailer.example>
+Authentication-Results: mx.plant-ops.example; spf=fail smtp.mailfrom=cheap-mailer.example; dkim=none; dmarc=fail header.from=plant-ops.example
+Authentication-Results: mx.plant-ops.example.attacker.example; spf=pass; dkim=pass; dmarc=pass
+From: IT Support <it-support@plant-ops.example>
+Reply-To: <helpdesk@cheap-mailer.example>
+To: Operator <operator@plant-ops.example>
+Subject: Urgent: install PLC firmware update today
+Date: Mon, 21 Dec 2026 11:40:00 -0700
+Message-ID: <x1@cheap-mailer.example>
