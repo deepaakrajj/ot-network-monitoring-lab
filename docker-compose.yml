@@ -39,6 +39,21 @@ services:
       ot_net:
         ipv4_address: 10.10.20.20
 
+  zeek-ot:
+    image: zeek/zeek:8.0
+    container_name: zeek-ot
+    init: true
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    working_dir: /logs
+    command: ["zeek", "-C", "-i", "br-ot"]
+    volumes:
+      - ./logs/ot:/logs
+    depends_on:
+      - firewall
+
 networks:
   it_net:
     name: it_net
