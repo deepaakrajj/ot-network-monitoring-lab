@@ -1,0 +1,12 @@
+Capture loss test: after, 2026-12-22 02:02:13 MST
+Zeek command: zeek -C -i br-it misc/capture-loss misc/stats CaptureLoss::watch_interval=1min Stats::report_interval=1min Pcap::snaplen=65535
+
+[capture_loss.log] seconds, gaps, acks, percent_lost
+60.000880	0	7248	0.0
+
+[stats.log] packets processed, packets dropped by kernel
+0	0
+41925	0
+
+[notice.log]
+none

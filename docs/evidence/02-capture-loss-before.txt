@@ -1,0 +1,12 @@
+Capture loss test: before, 2026-12-22 01:56:45 MST
+Zeek command: zeek -C -i br-it misc/capture-loss misc/stats CaptureLoss::watch_interval=1min Stats::report_interval=1min
+
+[capture_loss.log] seconds, gaps, acks, percent_lost
+60.000951	4889	5396	90.604151
+
+[stats.log] packets processed, packets dropped by kernel
+0	0
+38902	0
+
+[notice.log]
+CaptureLoss::Too_Much_Loss	The capture loss script detected an estimated loss rate above 90.604%

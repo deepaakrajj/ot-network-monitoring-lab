@@ -3,6 +3,7 @@
 Real problems from building this lab, written in ticket format.
 
 ## Ticket 1: Lab containers can reach the internet
+- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Date:** 2026-12-21
 - **Impact:** The lab was not isolated, which broke a project safety rule.
 - **Symptom:** The firewall container pinged 1.1.1.1 with 0% loss, although masquerade was off.
@@ -12,6 +13,7 @@ Real problems from building this lab, written in ticket format.
 - **Prevention:** `scripts/healthcheck.sh` tests internet access.
 
 ## Ticket 2: IT to OT routing fails after setting networks to internal
+- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Date:** 2026-12-21
 - **Impact:** The firewall could not route between zones.
 - **Symptom:** Ping from IT to OT went from 0% to 100% loss after adding `internal: true`.
@@ -21,6 +23,7 @@ Real problems from building this lab, written in ticket format.
 - **Check:** IT to OT ping returned to 0% loss, and internet stayed blocked.
 
 ## Ticket 3: "pull access denied" when starting a test container
+- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Date:** 2026-12-21
 - **Impact:** The routing test could not start.
 - **Symptom:** `pull access denied for ot-lab-firewall, repository does not exist`.
@@ -28,3 +31,14 @@ Real problems from building this lab, written in ticket format.
 - **Fix:** Created the Dockerfile and ran `docker compose up -d --build`.
 - **Check:** The image built and the firewall container started.
 - **Prevention:** The deployment guide builds images first.
+
+## Ticket 4: Zeek missing most traffic under load
+- **Date:** 2026-12-22
+- **Priority:** High. A sensor that misses 90% of traffic cannot be trusted for detection.
+- **Impact:** Zeek could not follow large transfers on the IT network.
+- **Symptom:** `capture_loss.log` showed 90.6% loss and Zeek raised `CaptureLoss::Too_Much_Loss`, but the kernel reported 0 dropped packets.
+- **Cause:** Virtual interfaces merge packets into ones larger than Zeek's default capture size, so packets were cut short.
+- **Fix:** Added `Pcap::snaplen=65535` to both sensors.
+- **Check:** Same test showed 0.0% loss and no notice.
+- **Time to resolve:** About 6 minutes, from the first loss report (01:56:45) to the verified fix (02:02:13).
+- **Prevention:** `capture_loss.log` is now written every minute.

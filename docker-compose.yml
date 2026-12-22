@@ -93,7 +93,7 @@ services:
       - NET_ADMIN
       - NET_RAW
     working_dir: /logs
-    command: ["zeek", "-C", "-i", "br-ot"]
+    command: ["zeek", "-C", "-i", "br-ot", "misc/capture-loss", "misc/stats", "CaptureLoss::watch_interval=1min", "Stats::report_interval=1min", "Pcap::snaplen=65535"]
     volumes:
       - ./logs/ot:/logs
     depends_on:
@@ -108,7 +108,7 @@ services:
       - NET_ADMIN
       - NET_RAW
     working_dir: /logs
-    command: ["zeek", "-C", "-i", "br-it"]
+    command: ["zeek", "-C", "-i", "br-it", "misc/capture-loss", "misc/stats", "CaptureLoss::watch_interval=1min", "Stats::report_interval=1min", "Pcap::snaplen=65535"]
     volumes:
       - ./logs/it:/logs
     depends_on:

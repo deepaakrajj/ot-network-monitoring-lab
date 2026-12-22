@@ -77,6 +77,10 @@ The firewall dropped 3 packets from the blocked attempt. The Zeek IT sensor stil
 
 ![Firewall before and after](docs/screenshots/08-firewall-before-after.png)
 
+### Sensor tuning
+
+Under a 1.8 GB test transfer, Zeek missed 90.6% of traffic with 0 kernel drops. Raising its capture size (`Pcap::snaplen=65535`) brought loss to 0.0%. Details: [sensor-integration.md](docs/sensor-integration.md)
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |
@@ -85,6 +89,7 @@ The firewall dropped 3 packets from the blocked attempt. The Zeek IT sensor stil
 | `internal: true` broke IT to OT routing | Docker adds DROP rules for traffic leaving the bridge subnet | Removed `internal: true` |
 | `pull access denied for ot-lab-firewall` | Local image was not built yet | Run `docker compose up -d --build` first |
 | Interface order changed after a rebuild | Docker does not keep eth0, eth1, eth2 in a fixed order | Firewall rules match IP addresses |
+| Zeek reported 90.6% capture loss, kernel reported 0 drops | Packets larger than Zeek capture size | Set `Pcap::snaplen=65535` |
 
 Details: [problems.md](docs/problems.md)
 
