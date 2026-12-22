@@ -17,6 +17,28 @@ services:
       ot_net:
         ipv4_address: 10.10.20.254
 
+  plc:
+    build: ./device
+    image: ot-lab-device
+    container_name: plc
+    init: true
+    command: ["python", "plc.py"]
+    networks:
+      ot_net:
+        ipv4_address: 10.10.20.10
+
+  hmi:
+    image: ot-lab-device
+    pull_policy: never
+    container_name: hmi
+    init: true
+    command: ["python", "hmi.py"]
+    depends_on:
+      - plc
+    networks:
+      ot_net:
+        ipv4_address: 10.10.20.20
+
 networks:
   it_net:
     name: it_net
