@@ -4,6 +4,41 @@ A small industrial network in Docker. It separates IT, DMZ, and OT using the Pur
 
 Everything runs locally. No ports are published, and the lab networks have no internet access.
 
+## Plain-language overview
+
+### What each part stands for
+
+| In the lab | Real world | What it does |
+|---|---|---|
+| PLC (`plc`) | Plant controller, a small rugged computer next to the machines | Runs the pump and tank. Has no login, so it obeys anyone who can reach it |
+| HMI (`hmi`) | Operator screen in the control room | Shows the tank level and lets operators change settings |
+| Historian (`historian`) | Data server | Copies plant readings so office staff can view them without touching the PLC |
+| IT workstation (`it-workstation`) | Office PC | Email, reports, web. The most likely target for phishing |
+| Attacker (`attacker`) | A phished office PC | Sits on the office network, used only for lab test traffic |
+| Firewall (`firewall`) | Gatekeeper between networks | Decides which network may talk to which |
+| Site B router and PLC | A remote pump station | A second site, joined by an encrypted link |
+| Zeek sensors | Security cameras for network traffic | Watch and record. They cannot block anything |
+| Responder (`responder`) | A guard who locks a door when the cameras raise an alert | Blocks a suspicious PC at the firewall |
+| AI detector | A guard who knows what normal looks like | Flags unusual behaviour that no written rule covers |
+
+### The three networks
+
+```
+Office (IT)   ->   Buffer zone (DMZ)   ->   Plant (OT)
+office PCs         historian                PLC, HMI
+```
+
+Office PCs cannot talk to the PLC. They talk only to the historian, and only the historian talks to the PLC. A phished office PC therefore cannot reach plant equipment directly.
+
+### What this project shows
+
+1. **Separation works.** Office PC to PLC is blocked, and the office still receives plant data.
+2. **The sensors see attacks.** A search for plant devices, an unknown device joining, and an unapproved setting change were each detected within 2 seconds.
+3. **AI catches what rules miss.** A plant screen quietly sending data out was detected within about a minute.
+4. **Response is careful.** A suspicious office PC was blocked within a second of the alert, but the PLC and operator screens are never blocked automatically, because cutting operators off a running plant is unsafe.
+5. **The remote site is protected.** Anyone watching the link between sites sees only encrypted traffic.
+6. **Also covered.** Email header checks for spoofed messages, and the same monitoring idea on AWS.
+
 ## Network
 
 ```mermaid
