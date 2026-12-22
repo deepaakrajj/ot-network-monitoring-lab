@@ -1,0 +1,12 @@
+Capture loss test: fp-check, 2026-12-22 02:18:54 MST
+Zeek command: zeek -C -i br-it misc/capture-loss misc/stats CaptureLoss::watch_interval=1min Stats::report_interval=1min Pcap::snaplen=65535 /zeek/lab-detect.zeek
+
+[capture_loss.log] seconds, gaps, acks, percent_lost
+60.000941	0	6187	0.0
+
+[stats.log] packets processed, packets dropped by kernel
+0	0
+39315	0
+
+[notice.log]
+Lab::Unknown_Device	Unknown device 10.10.40.201 talked to 10.10.40.200

@@ -81,6 +81,16 @@ The firewall dropped 3 packets from the blocked attempt. The Zeek IT sensor stil
 
 Under a 1.8 GB test transfer, Zeek missed 90.6% of traffic with 0 kernel drops. Raising its capture size (`Pcap::snaplen=65535`) brought loss to 0.0%. Details: [sensor-integration.md](docs/sensor-integration.md)
 
+### Detections
+
+| Test (lab-only traffic) | Alert | Delay |
+|---|---|---|
+| Port scan, IT laptop toward PLC | `Lab::Port_Scan` | 2 s |
+| Temporary device joins OT | `Lab::Unknown_Device` | under 1 s |
+| Modbus write from that device | `Lab::Unauthorized_Modbus_Write` | under 1 s |
+
+One real false positive (a maintenance test flagged as an unknown device) was found and tuned out. Details: [detections.md](docs/detections.md)
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |
@@ -105,5 +115,5 @@ Details: [problems.md](docs/problems.md)
 - Docker bridges separate the networks. No 802.1Q VLANs are configured.
 - The firewall only controls traffic between zones, not devices inside OT.
 - It filters by address and port, so it cannot tell a Modbus read from a write.
-- Attack simulation has not been done. This lab does not claim attack detection.
+- Detection tests use lab-only traffic: a port scan, a Modbus write of the existing setpoint, and a temporary device. No exploits were used.
 - `scripts/test-step1.sh` was written before the firewall rules. Its IT to OT test now fails by design.

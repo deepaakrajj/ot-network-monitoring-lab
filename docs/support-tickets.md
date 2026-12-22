@@ -42,3 +42,13 @@ Real problems from building this lab, written in ticket format.
 - **Check:** Same test showed 0.0% loss and no notice.
 - **Time to resolve:** About 6 minutes, from the first loss report (01:56:45) to the verified fix (02:02:13).
 - **Prevention:** `capture_loss.log` is now written every minute.
+
+## Ticket 5: Sensor load test raised an unknown device alert
+- **Date:** 2026-12-22
+- **Priority:** Medium. No outage, but false alerts waste analyst time and hide real ones.
+- **Impact:** A planned maintenance test looked like a new device on the IT network.
+- **Symptom:** `Lab::Unknown_Device` for 10.10.40.201 during `scripts/sensor-load-test.sh`.
+- **Cause:** The test containers use addresses that were not in the known device list.
+- **Fix:** Reserved 10.10.40.200-207 for maintenance tests and skipped only the unknown device check there.
+- **Check:** Load test raised no alert. The detection test still raised all 3 alerts.
+- **Time to resolve:** About 5 minutes, from the alert (02:17:42) to the verified fix (02:22).
