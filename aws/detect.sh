@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run in AWS CloudShell. Summarise Flow Logs and flag rejected Modbus (port 502) attempts.
 set -euo pipefail
-REGION=us-west-2
+REGION=us-east-2
 LOG=$(aws cloudformation describe-stacks --stack-name ot-lab --region "$REGION" \
   --query "Stacks[0].Outputs[?OutputKey=='LogGroup'].OutputValue" --output text)
 
