@@ -1,0 +1,98 @@
+# OT Network Monitoring Lab
+
+A small industrial network in Docker. It separates IT, DMZ, and OT using the Purdue model, monitors traffic with Zeek, and blocks direct IT to OT access with a default-deny firewall.
+
+Everything runs locally. No ports are published, and the lab networks have no internet access.
+
+## Network
+
+```mermaid
+flowchart LR
+  subgraph IT["IT, Purdue Level 4, 10.10.40.0/24"]
+    WS["IT workstation<br/>10.10.40.10"]
+  end
+  subgraph DMZ["DMZ, Level 3.5, 10.10.35.0/24"]
+    HIST["Historian<br/>10.10.35.10"]
+  end
+  subgraph OT["OT, Levels 1-2, 10.10.20.0/24"]
+    HMI["HMI<br/>10.10.20.20"]
+    PLC["PLC<br/>10.10.20.10"]
+  end
+  FW{{"Firewall<br/>.254 in each zone"}}
+  WS -->|"HTTP 8080"| FW
+  FW --> HIST
+  HIST -->|"Modbus 502"| FW
+  FW --> PLC
+  HMI -->|"Modbus 502"| PLC
+  WS -. "blocked" .-x PLC
+  ZIT["Zeek IT sensor"] -. "listens" .- IT
+  ZOT["Zeek OT sensor"] -. "listens" .- OT
+```
+
+| Component | Role |
+|---|---|
+| PLC | Simulated water tank controller, Modbus TCP server |
+| HMI | Reads the PLC every 2 seconds |
+| Historian | Reads the PLC every 5 seconds, serves values to IT |
+| IT workstation | Reads the historian every 10 seconds |
+| Firewall | Routes between zones, default deny |
+| Zeek (2) | Passive sensors on the IT and OT bridges, similar to a SPAN port |
+
+**Tools:** Docker Compose, Zeek 8.0, iptables, tcpdump, Python, pymodbus 3.8.6
+
+## Setup
+
+Needs Docker with Compose. Built on Windows 11, WSL2 Ubuntu, and Docker Desktop.
+
+```bash
+mkdir -p logs/it logs/ot
+docker compose up -d --build
+./scripts/test-firewall.sh
+./scripts/baseline.sh        # records for 5 minutes
+docker compose down          # stop the lab
+```
+
+## Results
+
+### Baseline: 5 minutes of normal traffic
+
+| Source | Destination | Port | Connections |
+|---|---|---|---|
+| HMI | PLC | 502 (Modbus) | 150 |
+| Historian | PLC | 502 (Modbus) | 60 |
+| IT workstation | Historian | 8080 (HTTP) | 30 |
+
+All 210 Modbus requests were `READ_HOLDING_REGISTERS`, and all 210 got a response. There were no writes. Full output: [05-baseline.txt](docs/evidence/05-baseline.txt)
+
+### Firewall: before and after
+
+| Path | Before | After |
+|---|---|---|
+| IT workstation to PLC :502 | Open | **Blocked** |
+| IT workstation to historian :8080 | Open | Open |
+| Historian to PLC :502 | Open | Open |
+| HMI to PLC :502 (same network) | Open | Open |
+
+The firewall dropped 3 packets from the blocked attempt. The Zeek IT sensor still recorded it, with state `S0` (no reply) instead of `SF` (normal connection).
+
+![Firewall before and after](docs/screenshots/08-firewall-before-after.png)
+
+## Troubleshooting
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Containers could reach the internet with masquerade off | Bridge gateway still gave containers a way out | Set `inhibit_ipv4` on all three bridges |
+| `internal: true` broke IT to OT routing | Docker adds DROP rules for traffic leaving the bridge subnet | Removed `internal: true` |
+| `pull access denied for ot-lab-firewall` | Local image was not built yet | Run `docker compose up -d --build` first |
+| Interface order changed after a rebuild | Docker does not keep eth0, eth1, eth2 in a fixed order | Firewall rules match IP addresses |
+
+Details: [problems.md](docs/problems.md)
+
+## Limits
+
+- The PLC is simulated. No real industrial hardware was used.
+- Docker bridges separate the networks. No 802.1Q VLANs are configured.
+- The firewall only controls traffic between zones, not devices inside OT.
+- It filters by address and port, so it cannot tell a Modbus read from a write.
+- Attack simulation has not been done. This lab does not claim attack detection.
+- `scripts/test-step1.sh` was written before the firewall rules. Its IT to OT test now fails by design.
