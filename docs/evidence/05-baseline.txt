@@ -1,0 +1,16 @@
+Baseline of normal traffic
+Start: 2026-12-21 22:30:27 MST
+End:   2026-12-21 22:35:27 MST
+
+[IT sensor] count, source, destination, port, protocol, service
+     30 10.10.40.10	10.10.35.10	8080	tcp	http
+
+[OT sensor] count, source, destination, port, protocol, service
+    150 10.10.20.20	10.10.20.10	502	tcp	modbus
+     60 10.10.35.10	10.10.20.10	502	tcp	modbus
+
+[OT sensor] count, source, destination, Modbus function, type
+    150 10.10.20.20	10.10.20.10	READ_HOLDING_REGISTERS	REQ
+    150 10.10.20.20	10.10.20.10	READ_HOLDING_REGISTERS	RESP
+     60 10.10.35.10	10.10.20.10	READ_HOLDING_REGISTERS	REQ
+     60 10.10.35.10	10.10.20.10	READ_HOLDING_REGISTERS	RESP
