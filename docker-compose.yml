@@ -22,7 +22,9 @@ services:
     image: ot-lab-device
     container_name: plc
     init: true
-    command: ["python", "plc.py"]
+    cap_add:
+      - NET_ADMIN
+    command: ["sh", "-c", "ip route replace 10.10.0.0/16 via 10.10.20.254 && exec python plc.py"]
     networks:
       ot_net:
         ipv4_address: 10.10.20.10
@@ -39,6 +41,36 @@ services:
       ot_net:
         ipv4_address: 10.10.20.20
 
+  historian:
+    image: ot-lab-device
+    pull_policy: never
+    container_name: historian
+    init: true
+    cap_add:
+      - NET_ADMIN
+    command: ["sh", "-c", "ip route replace 10.10.0.0/16 via 10.10.35.254 && exec python historian.py"]
+    depends_on:
+      - firewall
+      - plc
+    networks:
+      dmz_net:
+        ipv4_address: 10.10.35.10
+
+  it-workstation:
+    image: ot-lab-device
+    pull_policy: never
+    container_name: it-workstation
+    init: true
+    cap_add:
+      - NET_ADMIN
+    command: ["sh", "-c", "ip route replace 10.10.0.0/16 via 10.10.40.254 && exec python workstation.py"]
+    depends_on:
+      - firewall
+      - historian
+    networks:
+      it_net:
+        ipv4_address: 10.10.40.10
+
   zeek-ot:
     image: zeek/zeek:8.0
     container_name: zeek-ot
@@ -51,6 +83,21 @@ services:
     command: ["zeek", "-C", "-i", "br-ot"]
     volumes:
       - ./logs/ot:/logs
+    depends_on:
+      - firewall
+
+  zeek-it:
+    image: zeek/zeek:8.0
+    container_name: zeek-it
+    init: true
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    working_dir: /logs
+    command: ["zeek", "-C", "-i", "br-it"]
+    volumes:
+      - ./logs/it:/logs
     depends_on:
       - firewall
 
