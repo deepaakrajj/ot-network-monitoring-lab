@@ -1,0 +1,18 @@
+# Site B router: default deny. Only the main site HMI may poll the Site B PLC.
+table inet siteb
+delete table inet siteb
+
+table inet siteb {
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iif "lo" accept
+    ct state established,related accept
+    ip saddr 192.0.2.10 udp dport 51820 accept   # WireGuard from main site
+  }
+
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related counter accept
+    iifname "wg0" ip saddr 10.10.20.21 ip daddr 10.30.10.10 tcp dport 502 counter accept
+  }
+}

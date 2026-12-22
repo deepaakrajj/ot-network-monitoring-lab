@@ -12,7 +12,7 @@ can_connect() {  # container, address, port
 
 echo "Health check: $(date '+%F %T %Z')"
 
-for name in firewall plc hmi historian it-workstation zeek-it zeek-ot; do
+for name in firewall plc hmi historian it-workstation zeek-it zeek-ot siteb-router siteb-plc hmi-siteb; do
   [ "$(docker inspect -f '{{.State.Running}}' "$name" 2>/dev/null)" = "true" ]
   report $? "container running: $name"
 done
@@ -36,6 +36,14 @@ docker exec it-workstation true 2>/dev/null && ! can_connect it-workstation 10.1
 report $? "IT workstation cannot reach PLC :502"
 docker exec historian true 2>/dev/null && ! can_connect historian 1.1.1.1 443
 report $? "historian cannot reach the internet"
+
+LAST=$(docker exec firewall wg show wg0 latest-handshakes 2>/dev/null | awk '{print $2}')
+[ -n "$LAST" ] && [ $(( $(date +%s) - LAST )) -lt 180 ]
+report $? "WireGuard handshake in the last 3 minutes"
+can_connect hmi-siteb 10.30.10.10 502
+report $? "HMI-B reaches Site B PLC :502 through the tunnel"
+docker exec siteb-plc true 2>/dev/null && ! can_connect siteb-plc 10.10.20.10 502
+report $? "Site B PLC cannot reach main site PLC"
 
 docker logs --tail 1 it-workstation 2>/dev/null | grep -q '"status": "ok"'
 report $? "workstation receives current plant data"

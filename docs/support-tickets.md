@@ -52,3 +52,14 @@ Real problems from building this lab, written in ticket format.
 - **Fix:** Reserved 10.10.40.200-207 for maintenance tests and skipped only the unknown device check there.
 - **Check:** Load test raised no alert. The detection test still raised all 3 alerts.
 - **Time to resolve:** About 5 minutes, from the alert (02:17:42) to the verified fix (02:22).
+
+## Ticket 6: New Site B HMI raised an unknown device alert
+- **Date:** 2026-12-22
+- **Priority:** Low. The alert was correct, but it came from a planned change.
+- **Impact:** A planned device looked like an intruder on the OT network.
+- **Symptom:** `Lab::Unknown_Device` for 10.10.20.21 at 02:29:36.
+- **Cause:** The device list was edited, but Zeek was not restarted before the new device started. Zeek only reads the list at startup.
+- **Fix:** Restarted both Zeek sensors.
+- **Check:** HMI-B traffic continued with no new unknown device alert. Health check passed.
+- **Time to resolve:** About 5 minutes, from the alert (02:29:36) to the restart (02:34:51).
+- **Prevention:** Change order is now: update the device list, restart Zeek, then start the device.

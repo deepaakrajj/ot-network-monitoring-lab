@@ -38,7 +38,7 @@ flowchart LR
 | Firewall | Routes between zones, default deny |
 | Zeek (2) | Passive sensors on the IT and OT bridges, similar to a SPAN port |
 
-**Tools:** Docker Compose, Zeek 8.0, nftables, tcpdump, Python, pymodbus 3.8.6
+**Tools:** Docker Compose, Zeek 8.0, nftables, WireGuard, tcpdump, Python, pymodbus 3.8.6
 
 ## Setup
 
@@ -91,6 +91,10 @@ Under a 1.8 GB test transfer, Zeek missed 90.6% of traffic with 0 kernel drops. 
 
 One real false positive (a maintenance test flagged as an unknown device) was found and tuned out. Details: [detections.md](docs/detections.md)
 
+### Site B over WAN
+
+A second site connects through a WireGuard tunnel. The WAN link showed only encrypted UDP 51820, while the Zeek OT sensor read 37 Modbus requests and 37 responses from the main site HMI to the Site B PLC. The reverse path is blocked. Details: [site-b.md](docs/site-b.md)
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |
@@ -100,6 +104,7 @@ One real false positive (a maintenance test flagged as an unknown device) was fo
 | `pull access denied for ot-lab-firewall` | Local image was not built yet | Run `docker compose up -d --build` first |
 | Interface order changed after a rebuild | Docker does not keep eth0, eth1, eth2 in a fixed order | Firewall rules match IP addresses |
 | Zeek reported 90.6% capture loss, kernel reported 0 drops | Packets larger than Zeek capture size | Set `Pcap::snaplen=65535` |
+| Planned new device raised an unknown device alert | Zeek reads its device list only at startup | Update list, restart Zeek, then add device |
 
 Details: [problems.md](docs/problems.md)
 

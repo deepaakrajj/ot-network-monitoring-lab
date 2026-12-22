@@ -9,6 +9,8 @@ services:
       - NET_ADMIN
     sysctls:
       net.ipv4.ip_forward: "1"
+    volumes:
+      - ./wireguard:/wireguard:ro
     networks:
       it_net:
         ipv4_address: 10.10.40.254
@@ -16,6 +18,8 @@ services:
         ipv4_address: 10.10.35.254
       ot_net:
         ipv4_address: 10.10.20.254
+      wan_net:
+        ipv4_address: 192.0.2.10
 
   plc:
     build: ./device
@@ -83,6 +87,59 @@ services:
     networks:
       it_net:
         ipv4_address: 10.10.40.66
+
+  # Site B: remote pump station, reached over a WireGuard tunnel.
+  siteb-router:
+    image: ot-lab-firewall
+    pull_policy: never
+    container_name: siteb-router
+    init: true
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./wireguard:/wireguard:ro
+      - ./siteb/rules.nft:/siteb-rules.nft:ro
+    command: ["sh", "-c", "nft -f /siteb-rules.nft || exit 1; echo 'Site B rules loaded'; sh /wireguard/wg-up.sh siteb || echo 'WireGuard failed'; exec sleep infinity"]
+    depends_on:
+      - firewall
+    networks:
+      wan_net:
+        ipv4_address: 192.0.2.20
+      siteb_net:
+        ipv4_address: 10.30.10.254
+
+  siteb-plc:
+    image: ot-lab-device
+    pull_policy: never
+    container_name: siteb-plc
+    init: true
+    cap_add:
+      - NET_ADMIN
+    command: ["sh", "-c", "ip route replace 10.10.0.0/16 via 10.30.10.254 && exec python plc.py"]
+    depends_on:
+      - siteb-router
+    networks:
+      siteb_net:
+        ipv4_address: 10.30.10.10
+
+  hmi-siteb:
+    image: ot-lab-device
+    pull_policy: never
+    container_name: hmi-siteb
+    init: true
+    cap_add:
+      - NET_ADMIN
+    environment:
+      PLC_IP: 10.30.10.10
+    command: ["sh", "-c", "ip route replace 10.30.0.0/16 via 10.10.20.254 && exec python hmi.py"]
+    depends_on:
+      - firewall
+      - siteb-plc
+    networks:
+      ot_net:
+        ipv4_address: 10.10.20.21
 
   zeek-ot:
     image: zeek/zeek:8.0
@@ -158,3 +215,31 @@ networks:
     ipam:
       config:
         - subnet: 10.10.20.0/24
+
+  # Simulated WAN link between the two sites. 192.0.2.0/24 is reserved for documentation.
+  wan_net:
+    name: wan_net
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-wan
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+      com.docker.network.bridge.inhibit_ipv4: "true"
+    labels:
+      purdue.zone: "WAN"
+    ipam:
+      config:
+        - subnet: 192.0.2.0/24
+
+  siteb_net:
+    name: siteb_net
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-siteb
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+      com.docker.network.bridge.inhibit_ipv4: "true"
+    labels:
+      purdue.level: "1-2"
+      purdue.zone: "Site B OT"
+    ipam:
+      config:
+        - subnet: 10.30.10.0/24

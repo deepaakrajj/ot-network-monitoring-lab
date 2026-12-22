@@ -1,0 +1,58 @@
+Site B test, 2026-12-22 02:34:51 MST
+
+[1] WireGuard status on main firewall
+  endpoint: 192.0.2.20:51820
+  allowed ips: 10.99.0.2/32, 10.30.10.0/24
+  latest handshake: 1 minute, 15 seconds ago
+  transfer: 62.25 KiB received, 89.32 KiB sent
+
+[2] Route tables
+-- hmi-siteb
+default via 10.10.20.1 dev eth0 
+10.10.20.0/24 dev eth0 proto kernel scope link src 10.10.20.21 
+10.30.0.0/16 via 10.10.20.254 dev eth0 
+-- firewall
+default via 10.10.35.1 dev eth3 
+10.10.20.0/24 dev eth1 proto kernel scope link src 10.10.20.254 
+10.10.35.0/24 dev eth3 proto kernel scope link src 10.10.35.254 
+10.10.40.0/24 dev eth0 proto kernel scope link src 10.10.40.254 
+10.30.10.0/24 dev wg0 scope link 
+10.99.0.0/30 dev wg0 proto kernel scope link src 10.99.0.1 
+192.0.2.0/24 dev eth2 proto kernel scope link src 192.0.2.10 
+-- siteb-router
+default via 10.30.10.1 dev eth0 
+10.10.0.0/16 dev wg0 scope link 
+10.30.10.0/24 dev eth0 proto kernel scope link src 10.30.10.254 
+10.99.0.0/30 dev wg0 proto kernel scope link src 10.99.0.2 
+192.0.2.0/24 dev eth1 proto kernel scope link src 192.0.2.20 
+-- siteb-plc
+default via 10.30.10.1 dev eth0 
+10.10.0.0/16 via 10.30.10.254 dev eth0 
+10.30.10.0/24 dev eth0 proto kernel scope link src 10.30.10.10 
+
+[3] HMI-B reading Site B PLC
+level=50% pump=600rpm setpoint=50%
+level=50% pump=600rpm setpoint=50%
+level=50% pump=600rpm setpoint=50%
+
+[4] What the WAN link sees (6 packets)
+09:34:52.893374 IP 192.0.2.10.51820 > 192.0.2.20.51820: UDP, length 96
+09:34:52.893661 IP 192.0.2.20.51820 > 192.0.2.10.51820: UDP, length 96
+09:34:52.893951 IP 192.0.2.10.51820 > 192.0.2.20.51820: UDP, length 96
+09:34:52.893965 IP 192.0.2.10.51820 > 192.0.2.20.51820: UDP, length 96
+09:34:52.894267 IP 192.0.2.20.51820 > 192.0.2.10.51820: UDP, length 96
+09:34:52.894842 IP 192.0.2.20.51820 > 192.0.2.10.51820: UDP, length 112
+
+[5] Zeek OT sensor, Site B traffic (waiting 70 s for finished connections)
+     35 10.10.20.21	10.30.10.10	502	modbus	SF
+-- Modbus
+     37 10.10.20.21	10.30.10.10	READ_HOLDING_REGISTERS	REQ
+     37 10.10.20.21	10.30.10.10	READ_HOLDING_REGISTERS	RESP
+
+[6] Reverse path, Site B PLC to main PLC (want BLOCKED)
+BLOCKED (timed out)
+
+[7] Firewall counters for tunnel rules
+		ip saddr 10.10.20.21 ip daddr 10.30.10.10 tcp dport 502 counter packets 195 bytes 11700 accept
+		ct state established,related counter packets 1755 bytes 98085 accept
+		iifname "wg0" ip saddr 10.10.20.21 ip daddr 10.30.10.10 tcp dport 502 counter packets 195 bytes 11700 accept

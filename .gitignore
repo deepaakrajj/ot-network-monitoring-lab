@@ -2,3 +2,5 @@
 *.pcapng
 .env
 logs/
+wireguard/*.key
+wireguard/*.pub

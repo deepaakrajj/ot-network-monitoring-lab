@@ -1,4 +1,4 @@
 FROM alpine:3.20
-RUN apk add --no-cache iproute2 iptables nftables tcpdump
+RUN apk add --no-cache iproute2 iptables nftables tcpdump wireguard-tools
 COPY rules.nft /rules.nft
-CMD ["sh", "-c", "nft -f /rules.nft && echo 'Firewall rules loaded' && exec sleep infinity"]
+CMD ["sh", "-c", "nft -f /rules.nft || exit 1; echo 'Firewall rules loaded'; sh /wireguard/wg-up.sh firewall || echo 'WireGuard failed'; exec sleep infinity"]
