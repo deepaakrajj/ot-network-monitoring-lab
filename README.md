@@ -38,7 +38,7 @@ flowchart LR
 | Firewall | Routes between zones, default deny |
 | Zeek (2) | Passive sensors on the IT and OT bridges, similar to a SPAN port |
 
-**Tools:** Docker Compose, Zeek 8.0, iptables, tcpdump, Python, pymodbus 3.8.6
+**Tools:** Docker Compose, Zeek 8.0, nftables, tcpdump, Python, pymodbus 3.8.6
 
 ## Setup
 

@@ -71,6 +71,19 @@ services:
       it_net:
         ipv4_address: 10.10.40.10
 
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    init: true
+    cap_add:
+      - NET_ADMIN
+    command: ["sh", "-c", "ip route replace 10.10.0.0/16 via 10.10.40.254 && exec sleep infinity"]
+    depends_on:
+      - firewall
+    networks:
+      it_net:
+        ipv4_address: 10.10.40.66
+
   zeek-ot:
     image: zeek/zeek:8.0
     container_name: zeek-ot

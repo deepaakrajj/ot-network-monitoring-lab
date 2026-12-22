@@ -18,14 +18,14 @@ Wait one minute, then verify:
 ```
 
 ## Change a firewall rule
-1. Edit `firewall/rules.sh`.
+1. Edit `firewall/rules.nft`.
 2. Run `docker compose up -d --build firewall`. Traffic between zones stops for a few seconds.
 3. Run `./scripts/test-firewall.sh` and `./scripts/healthcheck.sh`.
 4. Commit the change.
 
 ## Roll back a firewall rule
 ```bash
-git checkout -- firewall/rules.sh    # discards uncommitted edits
+git checkout -- firewall/rules.nft    # discards uncommitted edits
 docker compose up -d --build firewall
 ./scripts/healthcheck.sh
 ```

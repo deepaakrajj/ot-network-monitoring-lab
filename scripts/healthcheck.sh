@@ -21,7 +21,7 @@ PORTS=$(docker ps --filter label=com.docker.compose.project=ot-lab --format '{{.
   && ! grep -q -- '->' <<<"$PORTS"
 report $? "no published ports"
 
-docker exec firewall iptables -S FORWARD 2>/dev/null | grep -qx -- '-P FORWARD DROP'
+docker exec firewall nft list chain inet lab forward 2>/dev/null | grep -q 'policy drop'
 report $? "firewall default policy is DROP"
 
 can_connect it-workstation 10.10.35.10 8080

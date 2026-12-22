@@ -1,0 +1,5 @@
+Tested: 2026-12-22 01:41:15 MST
+BLOCKED  IT workstation -> PLC :502 (timed out)
+OPEN     IT workstation -> DMZ historian :8080
+OPEN     DMZ historian -> PLC :502
+OPEN     HMI -> PLC :502 (same OT network)
