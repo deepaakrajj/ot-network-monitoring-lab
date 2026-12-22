@@ -12,7 +12,7 @@ can_connect() {  # container, address, port
 
 echo "Health check: $(date '+%F %T %Z')"
 
-for name in firewall plc hmi historian it-workstation zeek-it zeek-ot siteb-router siteb-plc hmi-siteb; do
+for name in firewall plc hmi historian it-workstation zeek-it zeek-ot siteb-router siteb-plc hmi-siteb responder; do
   [ "$(docker inspect -f '{{.State.Running}}' "$name" 2>/dev/null)" = "true" ]
   report $? "container running: $name"
 done

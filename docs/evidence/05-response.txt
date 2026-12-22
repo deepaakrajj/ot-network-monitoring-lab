@@ -1,0 +1,38 @@
+Response test, 2026-12-22 02:47:18 MST
+Action log columns: time, mode, action, ip, reason, duration_s, detected_at, delay_s
+
+[1] Alert-only mode
+OPEN     attacker -> 10.10.35.10:8080
+2026-12-22 09:47:34	alert	ALERT_ONLY	10.10.40.66	Lab::Port_Scan	0	1797932853.715460	0.385
+blocklist empty
+OPEN     attacker -> 10.10.35.10:8080
+
+[2] Active block mode, 30 second block
+2026-12-22 09:47:59	block	BLOCKED	10.10.40.66	Lab::Port_Scan	30	1797932878.593151	0.448
+Scan start to block: 2.51 s
+		elements = { 10.10.40.66 timeout 30s expires 21s372ms }
+BLOCKED  attacker -> 10.10.35.10:8080 (timed out)
+OPEN     it-workstation -> 10.10.35.10:8080
+-- Normal Modbus polling during the block
+level=50% pump=600rpm setpoint=50%
+level=50% pump=600rpm setpoint=50%
+level=50% pump=600rpm setpoint=50%
+{"status": "ok", "level": 50, "pump_rpm": 600, "setpoint": 50, "read_at": 1797932885}
+
+[3] Block expiry
+blocklist empty
+OPEN     attacker -> 10.10.35.10:8080
+
+[4] Allowlisted HMI sends a Modbus write (value already set)
+2026-12-22 09:48:49	block	SKIPPED_ALLOWLIST	10.10.20.20	Lab::Unauthorized_Modbus_Write	0	1797932929.485846	0.427
+blocklist empty
+
+[5] Manual unblock
+2026-12-22 09:49:10	block	BLOCKED	10.10.40.66	Lab::Port_Scan	600	1797932950.303662	0.336
+BLOCKED  attacker -> 10.10.35.10:8080 (timed out)
+2026-12-22 09:49:22	manual	UNBLOCKED	10.10.40.66	test: scan was planned	0	-	-
+blocklist empty
+OPEN     attacker -> 10.10.35.10:8080
+
+[6] Back to alert-only (default)
+2026-12-22 09:49:22	alert	STARTED	-	block time 600s	0	-	-

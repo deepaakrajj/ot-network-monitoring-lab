@@ -8,3 +8,4 @@ Targets were set before each task started. Steps 1-10 had no targets, so they ar
 | B. Sensor tuning and diagrams | 45 min | 2026-12-22 01:52 | 2026-12-22 02:04 | Met (12 min) |
 | C. Detections and false positive tuning | 60 min | 2026-12-22 02:12 | 2026-12-22 02:24 | Met (12 min) |
 | D. Site B WAN tunnel and routes | 60 min | 2026-12-22 02:28 | 2026-12-22 02:38 | Met (10 min) |
+| E. Response module and tests | 60 min | 2026-12-22 02:46 | 2026-12-22 02:53 | Met (7 min) |

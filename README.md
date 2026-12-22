@@ -95,6 +95,10 @@ One real false positive (a maintenance test flagged as an unknown device) was fo
 
 A second site connects through a WireGuard tunnel. The WAN link showed only encrypted UDP 51820, while the Zeek OT sensor read 37 Modbus requests and 37 responses from the main site HMI to the Site B PLC. The reverse path is blocked. Details: [site-b.md](docs/site-b.md)
 
+### Automated response
+
+Alert-only by default. In block mode, the responder blocked a scanning host 0.448 s after the Zeek alert (2.51 s after the scan started), with automatic expiry. Normal Modbus polling kept working, the allowlisted HMI was never blocked, and manual unblock is logged. Details: [response.md](docs/response.md)
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |

@@ -141,6 +141,29 @@ services:
       ot_net:
         ipv4_address: 10.10.20.21
 
+  # Reads Zeek alerts and updates the firewall blocklist. Shares the firewall's network stack.
+  responder:
+    image: ot-lab-firewall
+    pull_policy: never
+    container_name: responder
+    init: true
+    network_mode: "service:firewall"
+    cap_add:
+      - NET_ADMIN
+    environment:
+      RESPONSE_MODE: ${RESPONSE_MODE:-alert}
+      BLOCK_SECONDS: ${BLOCK_SECONDS:-600}
+    volumes:
+      - ./responder:/responder:ro
+      - ./logs/it:/logs/it:ro
+      - ./logs/ot:/logs/ot:ro
+      - ./logs/response:/logs/response
+    command: ["bash", "/responder/responder.sh"]
+    depends_on:
+      - firewall
+      - zeek-it
+      - zeek-ot
+
   zeek-ot:
     image: zeek/zeek:8.0
     container_name: zeek-ot
