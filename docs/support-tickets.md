@@ -73,3 +73,14 @@ Real problems from building this lab, written in ticket format.
 - **Fix:** Train on the real windows plus 5 copies with small random noise.
 - **Check:** Same data with the fix: 8 of 8 exfil windows flagged, 0 false alarms.
 - **Time to resolve:** Not recorded. Found while testing the detector before the 45-minute recording.
+
+## Ticket 8: Docker stopped responding after the clean install test
+- **Date:** 2026-12-22
+- **Priority:** High. No lab commands could run.
+- **Impact:** Health check hung. `docker ps` did not answer within 15 seconds.
+- **Symptom:** `DOCKER NOT RESPONDING` at 16:51, shortly after the test WSL distribution was removed.
+- **Likely cause:** The removed distribution was still switched on in Docker Desktop's WSL integration. Not confirmed.
+- **Fix:** Restarted Docker Desktop. It also updated itself (engine 29.10.1 to 29.10.2). Started the lab with `docker compose up -d`.
+- **Check:** All 27 health checks passed. Repo audit found 0 problems.
+- **Time to resolve:** About 7 minutes (16:51 to 16:58).
+- **Prevention:** Turn off WSL integration for a distribution in Docker Desktop before removing it.

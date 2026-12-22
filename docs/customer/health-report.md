@@ -39,7 +39,7 @@ All tests used harmless traffic inside the lab. No setting on the plant controll
 | A planned maintenance test raised a false alarm | Wasted time for staff | Yes. Maintenance addresses are now recorded |
 | The learning-based monitor at first flagged nothing | Gave false confidence | Yes. Now catches every test |
 
-Full details are in the support tickets (7 in total).
+Full details are in the support tickets (8 in total).
 
 ## Decisions for you
 
