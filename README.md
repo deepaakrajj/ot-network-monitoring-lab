@@ -77,15 +77,13 @@ flowchart LR
 
 ## Setup
 
-Needs Docker with Compose. Built on Windows 11, WSL2 Ubuntu, and Docker Desktop.
-
 ```bash
-mkdir -p logs/it logs/ot
-docker compose up -d --build
-./scripts/test-firewall.sh
-./scripts/baseline.sh        # records for 5 minutes
-docker compose down          # stop the lab
+git clone https://github.com/deepaakrajj/ot-network-monitoring-lab.git
+cd ot-network-monitoring-lab
+./scripts/setup.sh
 ```
+
+Needs Docker with Compose. Built on Windows 11, WSL2 Ubuntu, and Docker Desktop. Full steps, tests, and troubleshooting: [deployment guide](docs/deployment-guide.md).
 
 ## Results
 
