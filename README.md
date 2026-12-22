@@ -88,6 +88,12 @@ The firewall dropped 3 packets from the blocked attempt. The Zeek IT sensor stil
 
 Details: [problems.md](docs/problems.md)
 
+## Operations
+
+- [Deployment guide](docs/deployment-guide.md)
+- [Health checklist](docs/health-checklist.md), automated by `scripts/healthcheck.sh`
+- [Support tickets](docs/support-tickets.md) from real problems in this build
+
 ## Limits
 
 - The PLC is simulated. No real industrial hardware was used.

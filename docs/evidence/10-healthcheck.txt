@@ -1,0 +1,19 @@
+Health check: 2026-12-21 22:51:09 MST
+PASS  container running: firewall
+PASS  container running: plc
+PASS  container running: hmi
+PASS  container running: historian
+PASS  container running: it-workstation
+PASS  container running: zeek-it
+PASS  container running: zeek-ot
+PASS  no published ports
+PASS  firewall default policy is DROP
+PASS  IT workstation reaches historian :8080
+PASS  historian reaches PLC :502
+PASS  HMI reaches PLC :502
+PASS  IT workstation cannot reach PLC :502
+PASS  historian cannot reach the internet
+PASS  workstation receives current plant data
+PASS  Zeek it log updated in the last minute
+PASS  Zeek ot log updated in the last minute
+RESULT: healthy
