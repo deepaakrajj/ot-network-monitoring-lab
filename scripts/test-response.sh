@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Response tests: alert-only, active block with timing, expiry, allowlist, manual unblock.
 # Test traffic stays inside the lab: a port scan from the IT laptop toward the PLC.
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 OUT=docs/evidence/05-response.txt
 BLOCK_TEST_SECONDS=30
 

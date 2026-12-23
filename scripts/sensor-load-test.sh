@@ -2,7 +2,7 @@
 # Push 1.8 GB across the IT bridge between two temporary containers,
 # then report how much of it Zeek missed.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 LABEL="${1:-test}"
 OUT="docs/evidence/02-capture-loss-$LABEL.txt"
 

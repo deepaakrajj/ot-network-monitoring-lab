@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-command setup for a fresh clone. Safe to run again.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 
 echo "[1/7] Checking tools"
 for tool in docker git; do

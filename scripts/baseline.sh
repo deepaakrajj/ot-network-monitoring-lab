@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Record normal traffic with fresh Zeek logs, then summarize it.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 SECONDS_TO_RECORD="${1:-300}"
 OUT=docs/evidence/05-baseline.txt
 mkdir -p docs/evidence

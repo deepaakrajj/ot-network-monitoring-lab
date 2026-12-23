@@ -3,7 +3,7 @@
 #   ./scripts/plan.sh start "B. Sensor tuning" 45   -> target in minutes
 #   ./scripts/plan.sh finish B "reason if missed"
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 FILE=docs/deployment-plan.md
 NOW=$(date '+%F %H:%M')
 

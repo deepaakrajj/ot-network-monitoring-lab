@@ -7,7 +7,7 @@ MODE="${RESPONSE_MODE:-alert}"
 BLOCK_SECONDS="${BLOCK_SECONDS:-600}"
 ALLOWLIST_FILE="${ALLOWLIST_FILE:-/responder/allowlist.txt}"
 LOG="${ACTION_LOG:-/logs/response/actions.log}"
-NOTICES=(${NOTICE_FILES:-/logs/it/notice.log /logs/ot/notice.log /logs/ai/notice.log})
+read -ra NOTICES <<< "${NOTICE_FILES:-/logs/it/notice.log /logs/ot/notice.log /logs/ai/notice.log}"
 
 mkdir -p "$(dirname "$LOG")"
 [ -s "$LOG" ] || printf 'time\tmode\taction\tip\treason\tduration_s\tdetected_at\tdelay_s\n' > "$LOG"

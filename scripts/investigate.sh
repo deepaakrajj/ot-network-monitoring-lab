@@ -2,7 +2,7 @@
 # Collect everything the lab knows about one IP address, for alert triage.
 # Usage: ./scripts/investigate.sh <ip> [minutes back, default 60]
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 IP="${1:?Usage: investigate.sh <ip> [minutes]}"
 MINUTES="${2:-60}"
 [[ "$IP" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not an IPv4 address: $IP" >&2; exit 1; }
@@ -39,5 +39,5 @@ awk -F'\t' -v ip="$IP" '$4 == ip' logs/response/actions.log 2>/dev/null | tail -
 
 echo; echo "[6] Blocked right now?"
 docker exec firewall nft list set inet lab blocklist 2>/dev/null | grep -qF "$IP" \
-  && echo "    YES: $(docker exec firewall nft list set inet lab blocklist | grep -oE "$IP[^,}]*")" \
+  && echo "    YES: $(docker exec firewall nft list set inet lab blocklist | grep -oE "${IP}[^,}]*")" \
   || echo "    No"

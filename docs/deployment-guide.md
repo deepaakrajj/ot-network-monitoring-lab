@@ -36,6 +36,12 @@ No ports are published. The lab has no internet access once running.
 | Email headers | `docker run --rm -v "$PWD/email:/email:ro" ot-lab-device sh -c 'python -I /email/check_headers.py /email/samples/*.eml'` | 5 s |
 | AI recording, then experiments | `./scripts/ai-collect.sh`, then see `docs/ai.md` | 45 min |
 
+## Automated checks
+
+`scripts/ci-checks.sh` runs 9 checks. GitHub runs it on every push (`.github/workflows/checks.yml`), and the result is the badge at the top of the README.
+
+To run it locally, install ShellCheck, nftables, and `pip install numpy==2.1.3 scikit-learn==1.5.2 cfn-lint==1.20.0`, then run `./scripts/ci-checks.sh`.
+
 ## Response mode
 
 | Mode | Command |

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check the repo before sharing: missing screenshots and evidence, broken links, secrets, unpushed work.
 # Optional: AWS_ACCOUNT_ID=<number> ./scripts/repo-audit.sh also checks that the account number is not in the repo.
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 PROBLEMS=0
 problem() { echo "PROBLEM  $1"; PROBLEMS=$((PROBLEMS + 1)); }
 SELF=':(exclude)scripts/repo-audit.sh'
@@ -34,10 +34,12 @@ else
 fi
 
 echo; echo "== 4. Git"
+if [ -n "${AUDIT_SKIP_GIT:-}" ]; then echo "skip     git checks (CI)"; else
 [ -z "$(git status --porcelain)" ] && echo "ok       nothing uncommitted" || { git status --short; problem "uncommitted changes"; }
 git fetch -q origin 2>/dev/null
 AHEAD=$(git rev-list --count origin/main..main 2>/dev/null || echo "?")
 [ "$AHEAD" = "0" ] && echo "ok       everything pushed" || problem "$AHEAD commit(s) not pushed"
+fi
 
 echo; echo "== 5. Big files (over 5 MB)"
 BIG=$(git ls-files -z | xargs -0 du -k 2>/dev/null | awk '$1 > 5120 { print }')

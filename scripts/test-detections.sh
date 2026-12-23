@@ -4,7 +4,7 @@
 # 2. A new device joins the OT network and writes the PLC setpoint.
 #    It writes 50, the value already set, so the tank does not change.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 START=$(date +%s)
 OUT=docs/evidence/03-detections.txt
 

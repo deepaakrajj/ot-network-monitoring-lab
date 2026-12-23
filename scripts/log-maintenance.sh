@@ -3,7 +3,7 @@
 # Usage: ./scripts/log-maintenance.sh [days to keep, default 7]
 # Runs inside a container so it can handle files that Zeek wrote as root.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 KEEP_DAYS="${1:-7}"
 [[ "$KEEP_DAYS" =~ ^[0-9]+$ ]] || { echo "Days must be a number" >&2; exit 1; }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prove the Site B tunnel: routes, encryption on the WAN, Zeek visibility, and blocked reverse path.
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 OUT=docs/evidence/04b-siteb.txt
 can_connect() {  # container, address, port
   docker exec "$1" python -c "

@@ -3,7 +3,7 @@
 # Two hosts send 4 KB every 10 s for 4 minutes, inside the lab:
 #   HMI (allowlisted)  -> staging host 10.10.20.50 on OT
 #   IT workstation     -> attacker container 10.10.40.66 on IT
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 OUT=docs/evidence/ai/live-test.txt
 BLOCK_TEST_SECONDS=300
 

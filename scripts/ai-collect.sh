@@ -5,7 +5,7 @@
 # Test traffic: the HMI sends 4 KB of random bytes every 10 s to a temporary
 # staging host on the OT network. Nothing leaves the lab.
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 U="${MINUTE:-60}"
 OUT=docs/evidence/ai
 mkdir -p "$OUT"

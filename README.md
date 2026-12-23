@@ -1,5 +1,7 @@
 # OT Network Monitoring Lab
 
+[![checks](https://github.com/deepaakrajj/ot-network-monitoring-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/deepaakrajj/ot-network-monitoring-lab/actions/workflows/checks.yml)
+
 A small industrial plant network, built in Docker, that shows how to separate, monitor, and protect plant equipment. It separates office, buffer zone, and plant networks using the Purdue model, watches traffic with two Zeek sensors, detects suspicious activity with rules and with machine learning, and can block a suspicious computer automatically without ever blocking plant equipment.
 
 Everything runs on one computer. No ports are published, and the lab networks have no internet access.
@@ -113,6 +115,8 @@ cd ot-network-monitoring-lab
 ```
 
 Needs Docker with Compose. Built and tested on Windows 11 with WSL2 Ubuntu and Docker Desktop. The script builds everything, starts 12 containers, and finishes with a 27-point health check. Full steps, tests, and troubleshooting: [deployment guide](docs/deployment-guide.md).
+
+Every push also runs 9 automated checks on GitHub: script linting, Python, Docker Compose, firewall rules, the Zeek script, the AWS template, documentation links, the email checker's verdicts, and a rerun of the AI experiment on the recorded data to confirm the published results.
 
 ## Results
 
