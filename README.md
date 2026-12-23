@@ -199,6 +199,7 @@ Details: [support-tickets.md](docs/support-tickets.md)
 | [Customer folder](docs/customer/README.md) | Health report, design proposal, deployment plan, tickets, checklist |
 | [Deployment guide](docs/deployment-guide.md) | Install, tests, response mode, rule changes, rollback |
 | [Design decisions](docs/design-decisions.md) | Why each part was chosen, what else was considered, and the trade-offs |
+| [Design decisions](docs/design-decisions.md) | Why each part was chosen, what else was considered, and the trade-offs |
 | [Incident response runbook](docs/runbook.md) | What to do when each alert fires, with OT safety rules |
 | [ATT&CK mapping](docs/attack-mapping.md) | Each detection mapped to MITRE ATT&CK for ICS and Enterprise, plus known gaps |
 | [Health checklist](docs/health-checklist.md) | What each of the 27 automatic checks means |
