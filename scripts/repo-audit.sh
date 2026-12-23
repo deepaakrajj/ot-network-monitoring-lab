@@ -11,7 +11,7 @@ for s in 01-networks-purdue 01-root-cause-iptables 01-isolation-fixed 02-modbus-
          03-it-dmz-ot-path 04-zeek-ot-logs 05-baseline 08-firewall-before-after 10-healthcheck \
          11-nftables 02-capture-loss-before 02-capture-loss-after 03-detections 03-false-positive \
          03-tuned 04b-siteb 05-response 06-email 07-aws-stack 07-aws-flowlogs 07-aws-flowlogs-run1 \
-         08-ai-jitter0 08-ai-fixed 08-ai-live 09-healthcheck 10-clean-install; do
+         08-ai-jitter0 08-ai-fixed 08-ai-live 09-healthcheck 10-clean-install 12-investigate; do
   if ls docs/screenshots/"$s"*.png >/dev/null 2>&1; then echo "ok       $s"; else problem "missing screenshot $s"; fi
 done
 

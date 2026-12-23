@@ -56,3 +56,4 @@ Raw output from the lab, saved as text files and screenshots. Times are MST unle
 | Health check after sensor tuning | `02-healthcheck-after-tuning.txt` | |
 | Health check, 27 checks | `09-healthcheck.txt` | `09-healthcheck.png` |
 | Clean install on a fresh Ubuntu | see `docs/clean-install-test.md` | `10-clean-install.png` |
+| Investigation helper on the IT workstation | | `12-investigate.png` |

@@ -22,7 +22,7 @@ grep -v '^#' responder/allowlist.txt | awk -v ip="$IP" '$1 == ip { print "    Al
 
 echo; echo "[2] Alerts (Zeek rules and AI)"
 for s in it ot; do zeek "$s" notice.log "note msg src" | sed "s/^/    $s  /"; done
-awk -F'\t' -v ip="$IP" '$14 == ip { print "    ai  " $1 "  " $11 "  " $12 }' logs/ai/notice.log 2>/dev/null
+awk -F'\t' -v ip="$IP" -v since="$SINCE" '$14 == ip && $1 >= since { print "    ai  " $1 "  " $11 "  " $12 }' logs/ai/notice.log 2>/dev/null
 
 echo; echo "[3] Connections: count, source, destination, port, service, state"
 for s in it ot; do
@@ -33,7 +33,7 @@ done
 echo; echo "[4] Modbus commands: count, source, destination, function, request or response"
 zeek ot modbus.log "id.orig_h id.resp_h func pdu_type" | cut -f2- | sort | uniq -c | sed 's/^/   /'
 
-echo; echo "[5] Responder actions"
+echo; echo "[5] Responder actions (last 10 entries, any time, UTC)"
 awk -F'\t' -v ip="$IP" '$4 == ip' logs/response/actions.log 2>/dev/null | tail -n 10 | sed 's/^/    /'
 
 echo; echo "[6] Blocked right now?"
