@@ -18,7 +18,7 @@ export {
         10.10.20.21,   # HMI for Site B
         10.10.35.10,   # DMZ historian
         10.10.40.10,   # IT workstation
-        10.10.40.66,   # IT laptop used for test traffic
+        10.10.40.66,   # test host used for lab test traffic
         10.10.20.254, 10.10.35.254, 10.10.40.254,   # firewall
     } &redef;
 

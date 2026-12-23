@@ -198,6 +198,7 @@ Details: [support-tickets.md](docs/support-tickets.md)
 |---|---|
 | [Customer folder](docs/customer/README.md) | Health report, design proposal, deployment plan, tickets, checklist |
 | [Deployment guide](docs/deployment-guide.md) | Install, tests, response mode, rule changes, rollback |
+| [Incident response runbook](docs/runbook.md) | What to do when each alert fires, with OT safety rules |
 | [ATT&CK mapping](docs/attack-mapping.md) | Each detection mapped to MITRE ATT&CK for ICS and Enterprise, plus known gaps |
 | [Health checklist](docs/health-checklist.md) | What each of the 27 automatic checks means |
 | [Clean install test](docs/clean-install-test.md) | Fresh Ubuntu, guide only: worked on the first attempt |
