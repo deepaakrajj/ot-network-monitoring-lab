@@ -54,8 +54,9 @@ for zone in it ot; do
 done
 
 USED=$(df -P logs | awk 'NR == 2 { gsub("%", "", $5); print $5 }')
-[ -n "$USED" ] && [ "$USED" -lt 90 ]
-report $? "disk under 90% full (now ${USED:-?}%)"
+LOGS_MB=$(du -sm logs 2>/dev/null | cut -f1)
+[ -n "$USED" ] && [ "$USED" -lt 90 ] && [ "${LOGS_MB:-0}" -lt 2048 ]
+report $? "disk under 90% full (now ${USED:-?}%), logs under 2 GB (now ${LOGS_MB:-?} MB)"
 for zone in it ot; do
   LOSS=$(docker exec "zeek-$zone" sh -c "zeek-cut percent_lost < capture_loss.log 2>/dev/null | tail -n 1")
   [ -n "$LOSS" ] && awk -v l="$LOSS" 'BEGIN { exit !(l < 5) }'

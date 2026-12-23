@@ -9,7 +9,8 @@ MINUTES="${2:-60}"
 SINCE=$(( $(date +%s) - MINUTES * 60 ))
 
 zeek() {  # sensor, log, fields: rows from the last MINUTES that involve IP
-  docker exec "zeek-$1" sh -c "test -f $2 && zeek-cut ts $3 < $2" 2>/dev/null |
+  # Read the live log plus logs rotated in the last hours (not yet compressed).
+  docker exec "zeek-$1" sh -c "cat ${2%.log}.*.log $2 2>/dev/null | zeek-cut ts $3" 2>/dev/null |
     awk -F'\t' -v ip="$IP" -v since="$SINCE" '$1 >= since { for (i = 2; i <= NF; i++) if ($i == ip || index($i, " " ip " ")) { print; next } }'
 }
 

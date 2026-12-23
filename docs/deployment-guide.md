@@ -66,6 +66,18 @@ docker compose restart zeek-it zeek-ot
 ./scripts/healthcheck.sh
 ```
 
+## Logs
+
+Zeek writes its logs to `logs/it` and `logs/ot` and starts a new file every hour. Old files are renamed with a timestamp, for example `conn.2026-12-22-18-00-00.log`.
+
+| Task | Command |
+|---|---|
+| Compress rotated logs, delete ones older than 7 days | `./scripts/log-maintenance.sh` |
+| Keep 30 days instead | `./scripts/log-maintenance.sh 30` |
+| See log size | `du -sh logs/*` |
+
+Run it weekly. The health check fails if the `logs` folder grows past 2 GB.
+
 ## Stop and reset
 
 | Task | Command |
