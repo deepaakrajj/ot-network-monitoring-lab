@@ -4,3 +4,5 @@
 logs/
 wireguard/*.key
 wireguard/*.pub
+__pycache__/
+*.pyc

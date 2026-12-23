@@ -1,6 +1,6 @@
 # Automated response
 
-`responder` reads alerts from both Zeek sensors and acts on the source IP. It shares the firewall's network stack, so it updates the firewall blocklist directly. Restarting it never touches the firewall rules.
+`responder` reads alerts from both Zeek sensors and the AI detector, and acts on the source IP address. It shares the firewall's network stack, so it updates the firewall blocklist directly. Restarting it never touches the firewall rules.
 
 ## Modes
 
@@ -43,7 +43,7 @@ Evidence: `docs/evidence/05-response.txt`
 ## Limits
 
 - Blocks only traffic that crosses the firewall. A device talking only inside the OT network cannot be blocked here.
-- A blocked address that someone else is using, or a copied address, would block the wrong host.
+- If an attacker copies a real device's address, blocking that address also blocks the real device.
 - Reloading the firewall rules empties the blocklist.
 - Expiry is done by nftables and is not written to the action log.
 - Log times are UTC. Phoenix time is UTC minus 7 hours.

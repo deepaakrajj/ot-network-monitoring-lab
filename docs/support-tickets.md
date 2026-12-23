@@ -1,10 +1,10 @@
 # Support tickets
 
-Real problems from building this lab, written in ticket format.
+Real problems from building this lab, written in ticket format. Times are MST.
 
 ## Ticket 1: Lab containers can reach the internet
-- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Date:** 2026-12-21
+- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Impact:** The lab was not isolated, which broke a project safety rule.
 - **Symptom:** The firewall container pinged 1.1.1.1 with 0% loss, although masquerade was off.
 - **Cause:** The Docker bridges still had gateway addresses, so containers had a way out through the host.
@@ -13,8 +13,8 @@ Real problems from building this lab, written in ticket format.
 - **Prevention:** `scripts/healthcheck.sh` tests internet access.
 
 ## Ticket 2: IT to OT routing fails after setting networks to internal
-- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Date:** 2026-12-21
+- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Impact:** The firewall could not route between zones.
 - **Symptom:** Ping from IT to OT went from 0% to 100% loss after adding `internal: true`.
 - **Investigation:** Created a test internal network and read its rules with `iptables-save`.
@@ -23,8 +23,8 @@ Real problems from building this lab, written in ticket format.
 - **Check:** IT to OT ping returned to 0% loss, and internet stayed blocked.
 
 ## Ticket 3: "pull access denied" when starting a test container
-- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Date:** 2026-12-21
+- **Priority and time to resolve:** Not recorded. Timing started after this ticket.
 - **Impact:** The routing test could not start.
 - **Symptom:** `pull access denied for ot-lab-firewall, repository does not exist`.
 - **Cause:** The image is built locally and had not been built yet, so Docker looked for it on Docker Hub.

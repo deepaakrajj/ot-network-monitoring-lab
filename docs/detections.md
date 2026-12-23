@@ -11,10 +11,10 @@ Zeek script: `zeek/lab-detect.zeek`. Alerts go to `notice.log` on each sensor.
 ## Test traffic
 
 All inside the lab, run by `scripts/test-detections.sh`:
-- Port scan of 50 ports from the IT laptop (10.10.40.66) toward the PLC. The firewall dropped it.
-- Temporary device 10.10.20.99 joined the OT network and wrote 50 to the PLC setpoint register, the value already set, so the process did not change.
+- Port scan of 50 ports from the test host (`attacker`, 10.10.40.66) toward the PLC. The firewall dropped it.
+- A temporary device (10.10.20.99) joined the OT network and wrote 50 to the PLC setpoint register. That value was already set, so the process did not change.
 
-## Results, first run (2026-12-22)
+## Results, first run (2026-12-22, times in MST)
 
 | Test | Traffic started | Alert time | Delay |
 |---|---|---|---|

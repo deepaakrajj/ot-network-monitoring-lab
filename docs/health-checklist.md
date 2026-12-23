@@ -1,37 +1,32 @@
 # Health checklist
 
-Run `./scripts/healthcheck.sh` (27 checks). If a line says FAIL, start here:
+Run `./scripts/healthcheck.sh`. It runs 27 checks and ends with `RESULT: healthy` or `RESULT: needs attention`. If a line says FAIL, use the table below.
 
-| Check | If it fails, look at |
-|---|---|
-| Container running | `docker compose ps -a`, then `docker logs <name>` |
-| No published ports | Remove any `ports:` section from `docker-compose.yml` |
-| Firewall policy is DROP | `docker logs firewall` should say "Firewall rules loaded" |
-| Workstation to historian | `docker logs historian`, then the firewall counters |
-| Historian to PLC | `docker logs plc`, then the firewall counters |
-| HMI to PLC | `docker logs hmi`. Same network, so the firewall is not involved |
-| Workstation cannot reach PLC | Order of rules in `firewall/rules.nft` |
-| No internet access | `inhibit_ipv4` is set on all three networks |
-| Current plant data | `docker logs --tail 5 it-workstation` |
-| Zeek logs updating | `docker logs zeek-it` or `docker logs zeek-ot` |
+## What each check means
+
+| Check | What it proves | If it fails, look at |
+|---|---|---|
+| Container running (11 checks) | Every lab container is up | `docker compose ps -a`, then `docker logs <name>` |
+| No published ports | Nothing in the lab is reachable from outside the computer | Remove any `ports:` section from `docker-compose.yml` |
+| Firewall default policy is DROP | The firewall blocks everything not explicitly allowed | `docker logs firewall` should say "Firewall rules loaded" |
+| IT workstation reaches historian | The approved office path works | `docker logs historian`, then the firewall counters |
+| Historian reaches PLC | The historian can still read plant data | `docker logs plc`, then the firewall counters |
+| HMI reaches PLC | Operators can see the process. Same network, so the firewall is not involved | `docker logs hmi` |
+| IT workstation cannot reach PLC | Segmentation is working | Order of rules in `firewall/rules.nft` |
+| Historian cannot reach the internet | The lab is isolated | `inhibit_ipv4` is set on every network in `docker-compose.yml` |
+| WireGuard handshake in the last 3 minutes | The tunnel to Site B is up | `docker exec firewall wg show`, then restart `siteb-router` |
+| HMI-B reaches Site B PLC | Traffic flows through the tunnel | `docker logs hmi-siteb`, `docker logs siteb-router` |
+| Site B PLC cannot reach main site PLC | Site B cannot reach into the main site | `siteb/rules.nft` and `firewall/rules.nft` |
+| Workstation receives current plant data | Data reaches the office end to end | `docker logs --tail 5 it-workstation` |
+| Zeek IT and OT logs updated in the last minute | Both sensors are recording | `docker logs zeek-it` or `docker logs zeek-ot` |
+| Disk under 90% full | Logs will not fill the disk | `du -sh logs/*`. Archive or delete old Zeek logs |
+| Zeek IT and OT capture loss under 5% | The sensors are not missing traffic | `docker exec zeek-ot cat capture_loss.log`. Check `Pcap::snaplen` and CPU load. See ticket 4 |
 
 Firewall counters: `docker exec firewall nft list chain inet lab forward`
-
-Also check by hand once a week:
-- Free disk space: `df -h .`
-- Log size: `du -sh logs`
-
-## Added checks
-
-| Check | If it fails, look at |
-|---|---|
-| Disk under 90% full | `du -sh logs/*`. Archive or delete old Zeek logs |
-| Zeek capture loss under 5% | `docker exec zeek-ot cat capture_loss.log`. Check `Pcap::snaplen` and CPU load. See ticket 4 |
-| WireGuard handshake in the last 3 minutes | `docker exec firewall wg show`. Restart `siteb-router` |
 
 ## Weekly
 
 1. Run `./scripts/healthcheck.sh` and save the output in `docs/evidence/`.
 2. Read `logs/response/actions.log` for blocks and allowlist skips.
-3. Read both `notice.log` files for alerts no one has looked at.
-4. Run `./scripts/repo-audit.sh` before sharing the repo.
+3. Read both `notice.log` files for alerts no one has looked at yet.
+4. Run `./scripts/repo-audit.sh` before sharing the repository.

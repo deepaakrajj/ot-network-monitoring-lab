@@ -14,17 +14,19 @@ Code: `ai/detector.py`. Image: `ot-lab-ai` (Python 3.12, scikit-learn 1.5.2).
 
 Recorded for 45 minutes with `scripts/ai-collect.sh`. Timeline: `docs/evidence/ai/periods.csv`.
 
+In this document, **exfil** (short for exfiltration) means data being quietly sent out of a network.
+
 | Minutes | Phase |
 |---|---|
 | 0-15 | Baseline (training) |
 | 15-20 | Normal (false alarm check) |
-| 20-25 | Exfil 1: HMI sends 4 KB of random bytes every 10 s to a temporary host 10.10.20.50 on OT |
+| 20-25 | Exfil 1: the HMI sends 4 KB of random bytes every 10 s to a temporary host (10.10.20.50) on the OT network |
 | 25-28 | Gap |
 | 28-38 | New legitimate device hmi-2 (10.10.20.22) starts polling the PLC |
-| 38-43 | Exfil 2, same as exfil 1, hmi-2 still running |
+| 38-43 | Exfil 2: same as exfil 1, while hmi-2 is still running |
 | 43-45 | After |
 
-No Zeek rule covers this traffic. The HMI is a known device, it uses one destination and port, and it sends no Modbus writes.
+No Zeek rule covers this traffic: the HMI is a known device, it uses only one destination and port, and it sends no Modbus writes.
 
 ## Results (2026-12-22)
 

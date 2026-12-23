@@ -7,7 +7,7 @@ Goal: a new person can deploy the lab using only the README and `docs/deployment
 | Item | Value |
 |---|---|
 | Date | 2026-12-22 |
-| Machine | Windows 11, Docker Desktop 29.10.1 |
+| Machine | Windows 11, Docker Desktop with Docker engine 29.10.1 |
 | Environment | New WSL distribution `Ubuntu-22.04`, new user `test`, nothing installed except what Ubuntu includes |
 | Before the test | Main lab stopped, lab images deleted (`ot-lab-*`, `zeek/zeek:8.0`) |
 | Commands used | Only the three in the README: `git clone`, `cd`, `./scripts/setup.sh` |

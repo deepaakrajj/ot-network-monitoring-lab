@@ -11,7 +11,7 @@ Record with Windows Snipping Tool (Win + Shift + R) or OBS Studio. Terminal font
 | 1:30-2:00 | Sensor tuning | "Zeek was missing 90% of heavy traffic. Raising its capture size brought it to 0%." | Screenshots `02-capture-loss-before` and `-after` |
 | 2:00-2:30 | AI + response | "Isolation Forest caught a slow transfer no rule covered. The responder blocked the office PC in 14 milliseconds and never blocks the PLC or operator screens." | `docs/ai.md` results table, screenshot `08-ai-live` |
 | 2:30-2:50 | Site B, email, AWS | "Encrypted link to a second site, an email header checker, and VPC Flow Logs with a detection on AWS." | README sections |
-| 2:50-3:00 | Customer folder | "Deployment plan with real times, 7 support tickets, and a clean install that worked first time." | `docs/customer/README.md` |
+| 2:50-3:00 | Customer folder | "Deployment plan with real times, 8 support tickets, and a clean install that worked first time." | `docs/customer/README.md` |
 
 ## Rules for the recording
 
