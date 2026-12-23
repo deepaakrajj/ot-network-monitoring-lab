@@ -153,7 +153,7 @@ During a 1.8 GB test transfer, Zeek missed 90.6% of the traffic even though the 
 | Temporary device joins the OT network | `Lab::Unknown_Device` | under 1 s |
 | Modbus write from that device | `Lab::Unauthorized_Modbus_Write` | under 1 s |
 
-One real false alarm, a maintenance test flagged as an unknown device, was found and tuned out. Details: [detections.md](docs/detections.md)
+One real false alarm, a maintenance test flagged as an unknown device, was found and tuned out. Each detection is mapped to MITRE ATT&CK in [attack-mapping.md](docs/attack-mapping.md). Details: [detections.md](docs/detections.md)
 
 ### Site B over a WAN
 
@@ -198,6 +198,7 @@ Details: [support-tickets.md](docs/support-tickets.md)
 |---|---|
 | [Customer folder](docs/customer/README.md) | Health report, design proposal, deployment plan, tickets, checklist |
 | [Deployment guide](docs/deployment-guide.md) | Install, tests, response mode, rule changes, rollback |
+| [ATT&CK mapping](docs/attack-mapping.md) | Each detection mapped to MITRE ATT&CK for ICS and Enterprise, plus known gaps |
 | [Health checklist](docs/health-checklist.md) | What each of the 27 automatic checks means |
 | [Clean install test](docs/clean-install-test.md) | Fresh Ubuntu, guide only: worked on the first attempt |
 | [Demo plan](docs/demo-plan.md) | 3-minute walkthrough script |
